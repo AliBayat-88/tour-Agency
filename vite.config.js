@@ -5,10 +5,25 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'), // صفحه اصلی شما
-        productDetails: resolve(__dirname, 'tourDetails.html'), // صفحه جزئیات محصول
-        // هر صفحه HTML دیگری که دارید را اینجا اضافه کنید
-        // about: resolve(__dirname, 'about.html'),
+        // صفحات در پوشه اصلی (Root)
+        about: resolve(__dirname, 'about.html'),
+        allTours: resolve(__dirname, 'allTours.html'),
+        index: resolve(__dirname, 'index.html'),
+        login: resolve(__dirname, 'login.html'),
+        register: resolve(__dirname, 'register.html'),
+        searchGlobal: resolve(__dirname, 'searchGlobal.html'),
+        tourDetails: resolve(__dirname, 'tourDetails.html'),
+
+        // صفحات در پوشه panelAdmin
+        adminComment: resolve(__dirname, 'panelAdmin/comment.html'),
+        adminEdit: resolve(__dirname, 'panelAdmin/editAdmin.html'),
+        adminIndex: resolve(__dirname, 'panelAdmin/index.html'),
+        adminUsers: resolve(__dirname, 'panelAdmin/users.html'),
+
+        // صفحات در پوشه panelUser
+        userComment: resolve(__dirname, 'panelUser/comment.html'),
+        userEdit: resolve(__dirname, 'panelUser/editUserinfo.html'),
+        userOrders: resolve(__dirname, 'panelUser/orders.html'),
       },
     },
   },

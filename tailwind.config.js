@@ -52,8 +52,8 @@ module.exports = {
       },
     },
     backgroundImage: {
-      "why-travel-background" : "url(/images/image/whySectionBackground.png)",
-      "back-consept-background" : "url(/images/image/Rectangle 211.png)"
+      "why-travel-background" : "url(/src/images/image/whySectionBackground.png)",
+      "back-consept-background" : "url(/src/images/image/Rectangle 211.png)"
     }
   },
   plugins: [

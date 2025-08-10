@@ -64,7 +64,59 @@ const searchGlobalTours = async () => {
             serachResultWrapper.innerHTML = ''; // محتوای قبلی را پاک کنید
             data.forEach(tour => {
                 serachResultWrapper.insertAdjacentHTML("beforeend", `
-                    `);
+                    <div class="relative col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 border rounded-3xl border-gray-300 px-3 xl:px-4 py-2 xl:py-3">
+                        <div>
+                            <a href="tourDetails.html?id=${tour.id}" class="">
+                                <img class="rounded-3xl" src="${tour.picture}" alt="${tour.name}">
+                            </a>
+                            <div class="flex justify-between items-center my-2.5">
+                                <h3 class="text-xl font-iranSemi">${tour.name}</h3>
+                                <div>
+                                    <span class="flex items-center gap-x-1">
+                                        <img class="w-6 h-6" src="/images/icon/icons8-star-48.png" alt="">
+                                        <span class="text-xl text-[#404040] font-iranSemi">${convertScoreToPersian(tour.score)}</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="text-[#404040] text-opacity-60 font-iranSemi">${toPersianDigits(tour.howDay)} روز و ${toPersianDigits(tour.howNight)} شب</span>
+                            <div class="flex justify-between items-center my-2.5">
+                                ${Number(tour.offer) > 0 ? `
+                                <div class="flex flex-col justify-start">
+                                    <div class="flex items-center">
+                                        <span class="text-xl font-iranSemi text-black opacity-40 line-through">${formatPriceInPersian(tour.price)}</span>
+                                        <span class="text-black text-opacity-40 pr-1">هر فرد</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-xl font-iranSemi text-[#5264FF]">${formatPriceInPersian(tour.price - (tour.price * Number(tour.offer) / 100))}</span>
+                                        <span class="text-black text-opacity-40">هر فرد</span>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div>
+                                    <span class="text-xl font-iranSemi">${formatPriceInPersian(tour.price)}</span>
+                                    <span class="text-black text-opacity-40">هر فرد</span>
+                                </div>
+                            `}
+                                <div onclick="handleBasketClick(${tour.id})"
+                                    class="w-12 xl:w-14 h-12 xl:h-14 bg-[#5264FF] hover:opacity-85 transition-opacity rounded-full flex justify-center items-center cursor-pointer">
+                                    <svg class="w-8 h-8 text-white">
+                                        <use href="#plus"></use>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        ${Number(tour.offer) > 0 ? `  
+                          <div class="absolute top-[14px] right-5">
+                                    <img class="relative md:[83px] w-16" src="/images/image/Vector.png" alt="">
+                                    <div
+                                        class="flex flex-col justify-center items-center text-white bottom-[7px] right-3 md:bottom-[7px] md:right-[11px] absolute">
+                                        <span class="font-iranBold text-lg md:text-xl">${toPersianDigits(Number(tour.offer))}%</span>
+                                        <span class="text-sm md:text-base">تخفیف</span>
+                                    </div>
+                                </div>
+                          `  : ''}
+                    </div>
+                `);
             });
         }
     } catch (error) {
@@ -77,7 +129,6 @@ const searchGlobalTours = async () => {
         `;
     }
 };
-
 
 const handleBasketClick = async (tourId) => {
     const basketelem = document.getElementById("orders");

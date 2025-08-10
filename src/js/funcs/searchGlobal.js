@@ -4,19 +4,33 @@ import { toPersianDigits, convertScoreToPersian, formatGregorianToPersianShort, 
 let countTour = localStorage.getItem("count")
 
 const searchGlobalTours = async () => {
-    // 1. بررسی وجود المان‌ها - دقت کن ID درست باشه
-    const searchResultWrapper = document.getElementById("serach-result"); // اگر HTML رو تغییر نمی‌دی، همین رو نگه دار
-    const searchTitle = document.getElementById("search-title");
+    // اضافه کردن تایمر برای اطمینان از لود شدن DOM
+    if (document.readyState === 'loading') {
+        await new Promise(resolve => {
+            document.addEventListener('DOMContentLoaded', resolve);
+        });
+    }
 
-    console.log("Elements found:", { searchResultWrapper, searchTitle }); // برای دیباگ
+    // 1. بررسی وجود المان‌ها با retry logic
+    let searchResultWrapper = document.getElementById("serach-result");
+    let searchTitle = document.getElementById("search-title");
+
+    // اگر المان‌ها پیدا نشدند، کمی صبر کن و دوباره تلاش کن
+    if (!searchResultWrapper || !searchTitle) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        searchResultWrapper = document.getElementById("serach-result");
+        searchTitle = document.getElementById("search-title");
+    }
+
+    console.log("Elements found:", { searchResultWrapper, searchTitle });
 
     if (!searchResultWrapper || !searchTitle) {
-        console.warn("Search result wrapper or title not found.");
+        console.warn("Search result wrapper or title not found after retry.");
         return;
     }
 
     const searchResult = new URLSearchParams(window.location.search).get("resultSearch");
-    console.log("Search term:", searchResult); // برای دیباگ
+    console.log("Search term:", searchResult);
     
     // 2. بررسی دقیق مقدار جستجو
     if (!searchResult || searchResult.trim() === '') {
@@ -37,14 +51,14 @@ const searchGlobalTours = async () => {
     }
 
     try {
-        console.log("Starting search for:", searchResult); // برای دیباگ
+        console.log("Starting search for:", searchResult);
         
         const { data, error } = await supabase
             .from("tours")
             .select("*")
             .ilike("name", `%${searchResult}%`);
 
-        console.log("Search results:", { data, error }); // برای دیباگ
+        console.log("Search results:", { data, error });
 
         if (error) {
             throw error;
@@ -70,7 +84,7 @@ const searchGlobalTours = async () => {
             searchResultWrapper.className = "grid grid-cols-12 gap-y-3 gap-x-3 justify-items-center";
             searchResultWrapper.innerHTML = '';
             
-            console.log("Rendering", data.length, "tours"); // برای دیباگ
+            console.log("Rendering", data.length, "tours");
             
             data.forEach(tour => {
                 searchResultWrapper.insertAdjacentHTML("beforeend", `
@@ -131,19 +145,27 @@ const searchGlobalTours = async () => {
         }
     } catch (error) {
         console.error("Error fetching search results:", error.message);
-        searchResultWrapper.className = "flex justify-center";
-        searchResultWrapper.innerHTML = `
-            <div class="text-center text-red-500 p-8">
-                <p>خطا در بارگذاری نتایج جستجو: ${error.message}</p>
-            </div>
-        `;
+        if (searchResultWrapper) {
+            searchResultWrapper.className = "flex justify-center";
+            searchResultWrapper.innerHTML = `
+                <div class="text-center text-red-500 p-8">
+                    <p>خطا در بارگذاری نتایج جستجو: ${error.message}</p>
+                </div>
+            `;
+        }
     }
 };
 
 const handleBasketClick = async (tourId) => {
-    console.log("Adding tour to basket:", tourId); // برای دیباگ
+    console.log("Adding tour to basket:", tourId);
     
     const basketelem = document.getElementById("orders");
+
+    // بررسی وجود المان
+    if (!basketelem) {
+        console.warn("Basket element not found");
+        return;
+    }
 
     try {
         const {
@@ -203,20 +225,30 @@ const handleBasketClick = async (tourId) => {
                     return;
                 }
 
+                // بررسی امن localStorage
                 if (userId && basketelem) {
-                    let currentCount = Number(localStorage.getItem("count")) || 0;
-                    currentCount++;
-                    localStorage.setItem("count", currentCount.toString());
-                    basketelem.textContent = formatPriceInPersian(currentCount);
+                    let currentCount = 0;
+                    try {
+                        currentCount = Number(localStorage.getItem("count")) || 0;
+                        currentCount++;
+                        localStorage.setItem("count", currentCount.toString());
+                        basketelem.textContent = formatPriceInPersian ? formatPriceInPersian(currentCount) : currentCount;
+                    } catch (storageError) {
+                        console.warn("localStorage not available:", storageError);
+                        basketelem.textContent = "1";
+                    }
                 } else {
-                    localStorage.setItem("count", 0);
+                    try {
+                        localStorage.setItem("count", "0");
+                    } catch (storageError) {
+                        console.warn("localStorage not available:", storageError);
+                    }
                 }
             }
         } else {
-            // اینجا مشکل بود - فراموش شده بود await بذاری
             const swalResult = await showSwal("این تور از قبل در صف انتظار میباشد", "error", "سفارش‌ها");
             if (swalResult.isConfirmed) {
-                location.href = "/order.html"
+                window.location.href = "/order.html";
             }
         }
     } catch (error) {

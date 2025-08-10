@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   build: {
+    base : './',
     rollupOptions: {
       input: {
         // صفحات در پوشه اصلی (Root)

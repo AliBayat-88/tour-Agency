@@ -21,7 +21,7 @@ const getUserComment = async () => {
         userCommentsWrapper.insertAdjacentHTML("beforeend", `
                 <div class="hover:translate-y-1.5 transition-all hover:border-2 hover:border-primary  border border-gray-400 rounded-[32px] px-6 py-4">
                                         <div class="flex items-center ">
-                                            <img class="w-10 h-10 rounded-full" src="/src/images/image/profile-placeholder.jpg" alt="Profile Picture">
+                                            <img class="w-10 h-10 rounded-full" src="/images/image/profile-placeholder.jpg" alt="Profile Picture">
                                             <div class="flex flex-col pr-2.5">
                                                 <span class="text-[#5264FF]">${comment.name}</span>
                                                 <span dir="ltr" class="opacity-50">@${comment.userName}</span>

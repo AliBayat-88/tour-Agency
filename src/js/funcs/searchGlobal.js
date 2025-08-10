@@ -38,7 +38,7 @@ const searchGlobalTours = async () => {
                             <h3 class="text-xl font-iranSemi">${tour.name}</h3>
                             <div>
                                 <span class="flex items-center gap-x-1">
-                                    <img class="w-6 h-6" src="src/images/icon/icons8-star-48.png" alt="">
+                                    <img class="w-6 h-6" src="/images/icon/icons8-star-48.png" alt="">
                                     <span class="text-xl text-[#404040] font-iranSemi">${convertScoreToPersian(tour.score)}</span>
                                 </span>
                             </div>
@@ -72,7 +72,7 @@ const searchGlobalTours = async () => {
                     </div>
                     ${Number(tour.offer) > 0 ? `  
                       <div class="absolute top-[14px] right-5">
-                                <img class="relative md:[83px] w-16" src="src/images/image/Vector.png" alt="">
+                                <img class="relative md:[83px] w-16" src="/images/image/Vector.png" alt="">
                                 <div
                                     class="flex flex-col justify-center items-center text-white bottom-[7px] right-3 md:bottom-[7px] md:right-[11px] absolute">
                                     <span class="font-iranBold text-lg md:text-xl">${toPersianDigits(Number(tour.offer))}%</span>

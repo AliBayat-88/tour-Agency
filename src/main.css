@@ -5,43 +5,43 @@
 @layer base {
     @font-face {
         font-family: "hira";
-        src: local("gira"), url("../src/fonts/hira\ light.ttf") format("woff2");
+        src: local("gira"), url("/fonts/hira light.ttf") format("woff2");
         font-display: swap;
     }
 
     @font-face {
         font-family: "hira regular";
-        src: local("Dana"), url("../src/fonts/hira\ regular.ttf") format("woff2");
+        src: local("Dana"), url("/fonts/hira regular.ttf") format("woff2");
         font-display: swap;
     }
 
     @font-face {
         font-family: "hira bold";
-        src: local("Dana"), url("../src/fonts/hira\ bold.ttf") format("woff2");
+        src: local("Dana"), url("/fonts/hira bold.ttf") format("woff2");
         font-display: swap;
     }
 
     @font-face {
         font-family: "lemonod regular";
-        src: local("lemonod"), url("../src/fonts/Lemonada-Regular.ttf") format("woff2");
+        src: local("lemonod"), url("/fonts/Lemonada-Regular.ttf") format("woff2");
         font-display: swap;
     }
 
     @font-face {
         font-family: "iran black";
-        src: local("iran"), url("../src/fonts/IRAN_Black.ttf") format("woff2");
+        src: local("iran"), url("/fonts/IRAN_Black.ttf") format("woff2");
         font-display: swap;
     }
 
     @font-face {
         font-family: "iran semi";
-        src: local("iran"), url("../src/fonts/IRAN_SemiBold.ttf") format("woff2");
+        src: local("iran"), url("/fonts/IRAN_SemiBold.ttf") format("woff2");
         font-display: swap;
     }
 
     @font-face {
         font-family: "iran bold";
-        src: local("iran"), url("../src/fonts/IRAN_Bold.ttf") format("woff2");
+        src: local("iran"), url("/fonts/IRAN_Bold.ttf") format("woff2");
         font-display: swap;
     }
 

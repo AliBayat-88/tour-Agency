@@ -65,7 +65,7 @@ const showAllTours = async () => {
                         <h3 class="text-xl font-iranSemi">${tour.name}</h3>
                         <div>
                             <span class="flex items-center gap-x-1">
-                                <img class="w-6 h-6" src="src/images/icon/icons8-star-48.png" alt="">
+                                <img class="w-6 h-6" src="/images/icon/icons8-star-48.png" alt="">
                                 <span class="text-xl text-[#404040] font-iranSemi">${convertScoreToPersian(tour.score)}</span>
                             </span>
                         </div>
@@ -102,7 +102,7 @@ const showAllTours = async () => {
 
                 ${Number(tour.offer) > 0 ? `  
                       <div class="absolute top-[14px] right-5">
-                                <img class="relative md:[83px] w-16" src="src/images/image/Vector.png" alt="">
+                                <img class="relative md:[83px] w-16" src="/images/image/Vector.png" alt="">
                                 <div
                                     class="flex flex-col justify-center items-center text-white bottom-[7px] right-3 md:bottom-[7px] md:right-[11px] absolute">
                                     <span class="font-iranBold text-lg md:text-xl">${toPersianDigits(Number(tour.offer))}%</span>
@@ -119,7 +119,8 @@ const showAndGetDetailsTour = async () => {
   const deatailsWrapper = $.getElementById("deatails-wrapper");
   const getUrl = getUrlParams("id");
 
-  let { data: tour, error } = await supabase
+  if(getUrl && getUrl !== null){
+    let { data: tour, error } = await supabase
     .from('tours')
     .select('*')
     .eq("id", getUrl)
@@ -163,7 +164,7 @@ const showAndGetDetailsTour = async () => {
                 </div>
                 <a href="#"
                   class="w-12 hover:opacity-70 transition-opacity inline-flex justify-center items-center rounded-full bg-gray-400  ">
-                  <img class="w-8 my-1.5" src="src/images/icon/icons8-add-bookmark-96.png" alt="">
+                  <img class="w-8 my-1.5" src="/images/icon/icons8-add-bookmark-96.png" alt="">
                 </a>
               </div>
               <div class="flex tracking-tighter items-center mt-3 child:opacity-65">
@@ -190,19 +191,19 @@ const showAndGetDetailsTour = async () => {
               <div class="pt-4">
                 <div class="flex items-end justify-center sm:justify-normal gap-x-2 mb-6">
                   <h1 class="font-iranSemi text-2xl">ویژگی ها</h1>
-                  <img class="w-7" src="src/images/icon/icons8-property-24.png" alt="">
+                  <img class="w-7" src="/images/icon/icons8-property-24.png" alt="">
                 </div>
                 <div class="flex gap-x-7 gap-y-5 items-center flex-wrap line-details-tour">
                   <span class="flex items-center gap-x-1">
-                    <img class="w-7" src="src/images/icon/icons8-ice-cream-50.png" alt="">
+                    <img class="w-7" src="/images/icon/icons8-ice-cream-50.png" alt="">
                     تنقلات رایگان
                   </span>
                   <span class="flex items-center gap-x-1">
-                    <img class="w-7" src="src/images/icon/icons8-insurance-50.png" alt="">
+                    <img class="w-7" src="/images/icon/icons8-insurance-50.png" alt="">
                     بیمه
                   </span>
                   <span class="flex items-center gap-x-1">
-                    <img class="w-7" src="src/images/icon/icons8-property-24.png" alt="">
+                    <img class="w-7" src="/images/icon/icons8-property-24.png" alt="">
                     ناهار رایگان
                   </span>
                   <span class="flex items-center gap-x-1">
@@ -216,7 +217,7 @@ const showAndGetDetailsTour = async () => {
               <div class="pt-9">
                 <div class="flex items-end justify-center sm:justify-normal gap-x-2">
                   <h1 class="font-iranSemi text-2xl">برنامه تور(روز به روز)</h1>
-                  <img src="src/images/icon/icons8-schedule-26.png" alt="">
+                  <img src="/images/icon/icons8-schedule-26.png" alt="">
                 </div>
                 <div>
                   <div class="flex justify-between items-center line-details-schedule my-4 cursor-pointer rounded-2xl bg-slate-100 px-4 py-3 hover:bg-slate-200 transition-colors duration-300">
@@ -357,6 +358,9 @@ const showAndGetDetailsTour = async () => {
           </div>
         </div>
     `);
+  }
+
+  
 
     accordian()
 
@@ -516,7 +520,7 @@ const showFilteredAllTours = async () => {
                               <h3 class="text-xl font-iranSemi">${tour.name}</h3>
                               <div>
                                   <span class="flex items-center gap-x-1">
-                                      <img class="w-6 h-6" src="src/images/icon/icons8-star-48.png" alt="">
+                                      <img class="w-6 h-6" src="/images/icon/icons8-star-48.png" alt="">
                                       <span class="text-xl text-[#404040] font-iranSemi">${convertScoreToPersian(tour.score)}</span>
                                   </span>
                               </div>

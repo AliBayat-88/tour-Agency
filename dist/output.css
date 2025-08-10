@@ -1362,7 +1362,7 @@ video {
 }
 
 .bg-back-consept-background {
-  background-image: url(/src/images/image/Rectangle211.png);
+  background-image: url(/images/image/Rectangle211.png);
 }
 
 .bg-cover {
@@ -1941,7 +1941,7 @@ video {
   }
 
   .md\:bg-why-travel-background {
-    background-image: url(/src/images/image/whySectionBackground.png);
+    background-image: url(/images/image/whySectionBackground.png);
   }
 
   .md\:p-10 {

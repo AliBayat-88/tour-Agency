@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه اصلی</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-[#FFFBFB] dark:bg-[#1E1E1E] font-iranSemi">
+    <svg class="hidden">
+        <symbol id="searchBox" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        </symbol>
+        <symbol id="basket" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+        </symbol>
+        <symbol id="user" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+        </symbol>
+        <symbol id="chevron-down" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+        </symbol>
+        <symbol id="bars-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </symbol>
+        <symbol id="x-mark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </symbol>
+        <symbol id="map" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+        </symbol>
+        <symbol id="date" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+        </symbol>
+        <symbol id="plus" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </symbol>
+        <symbol id="bubble" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
+        </symbol>
+        <symbol id="like" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M6.633 10.25c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 0 1 2.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 0 0 .322-1.672V2.75a.75.75 0 0 1 .75-.75 2.25 2.25 0 0 1 2.25 2.25c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282m0 0h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 0 1-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 0 0-1.423-.23H5.904m10.598-9.75H14.25M5.904 18.5c.083.205.173.405.27.602.197.4-.078.898-.523.898h-.908c-.889 0-1.713-.518-1.972-1.368a12 12 0 0 1-.521-3.507c0-1.553.295-3.036.831-4.398C3.387 9.953 4.167 9.5 5 9.5h1.053c.472 0 .745.556.5.96a8.958 8.958 0 0 0-1.302 4.665c0 1.194.232 2.333.654 3.375Z" />
+        </symbol>
+        <symbol id="unlike" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M7.498 15.25H4.372c-1.026 0-1.945-.694-2.054-1.715a12.137 12.137 0 0 1-.068-1.285c0-2.848.992-5.464 2.649-7.521C5.287 4.247 5.886 4 6.504 4h4.016a4.5 4.5 0 0 1 1.423.23l3.114 1.04a4.5 4.5 0 0 0 1.423.23h1.294M7.498 15.25c.618 0 .991.724.725 1.282A7.471 7.471 0 0 0 7.5 19.75 2.25 2.25 0 0 0 9.75 22a.75.75 0 0 0 .75-.75v-.633c0-.573.11-1.14.322-1.672.304-.76.93-1.33 1.653-1.715a9.04 9.04 0 0 0 2.86-2.4c.498-.634 1.226-1.08 2.032-1.08h.384m-10.253 1.5H9.7m8.075-9.75c.01.05.027.1.05.148.593 1.2.925 2.55.925 3.977 0 1.487-.36 2.89-.999 4.125m.023-8.25c-.076-.365.183-.75.575-.75h.908c.889 0 1.713.518 1.972 1.368.339 1.11.521 2.287.521 3.507 0 1.553-.295 3.036-.831 4.398-.306.774-1.086 1.227-1.918 1.227h-1.053c-.472 0-.745-.556-.5-.96a8.95 8.95 0 0 0 .303-.54" />
+        </symbol>
+        <symbol id="instagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
+        </symbol>
+        <symbol id="tweiter" width="20px" height="16px" viewBox="0 0 20 16" version="1.1"
+            xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <!-- Generator: Sketch 3.8.1 (29687) - http://www.bohemiancoding.com/sketch -->
+            <title>twitter [#154]</title>
+            <desc>Created with Sketch.</desc>
+            <defs></defs>
+            <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                <g id="Dribbble-Light-Preview" transform="translate(-60.000000, -7521.000000)" fill="#000000">
+                    <g id="icons" transform="translate(56.000000, 160.000000)">
+                        <path
+                            d="M10.29,7377 C17.837,7377 21.965,7370.84365 21.965,7365.50546 C21.965,7365.33021 21.965,7365.15595 21.953,7364.98267 C22.756,7364.41163 23.449,7363.70276 24,7362.8915 C23.252,7363.21837 22.457,7363.433 21.644,7363.52751 C22.5,7363.02244 23.141,7362.2289 23.448,7361.2926 C22.642,7361.76321 21.761,7362.095 20.842,7362.27321 C19.288,7360.64674 16.689,7360.56798 15.036,7362.09796 C13.971,7363.08447 13.518,7364.55538 13.849,7365.95835 C10.55,7365.79492 7.476,7364.261 5.392,7361.73762 C4.303,7363.58363 4.86,7365.94457 6.663,7367.12996 C6.01,7367.11125 5.371,7366.93797 4.8,7366.62489 L4.8,7366.67608 C4.801,7368.5989 6.178,7370.2549 8.092,7370.63591 C7.488,7370.79836 6.854,7370.82199 6.24,7370.70483 C6.777,7372.35099 8.318,7373.47829 10.073,7373.51078 C8.62,7374.63513 6.825,7375.24554 4.977,7375.24358 C4.651,7375.24259 4.325,7375.22388 4,7375.18549 C5.877,7376.37088 8.06,7377 10.29,7376.99705"
+                            id="twitter-[#154]"></path>
+                    </g>
+                </g>
+            </g>
+            <symbol id="facebook" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M9.89231 21V13.2538H7V9.94249H9.89231C9.89231 6.42419 9.89231 2.07805 17 3.17198V6.03983C13.9231 5.71462 13.6154 6.66071 13.6154 9.94249H17L16.3231 13.2538H13.6154V21"
+                    stroke="black" stroke-linecap="round" stroke-linejoin="round"></path>
+            </symbol>
+
+
+
+
+
+
+
+
+
+
+    </svg>
+    <!-- nav desktop -->
+    <header class="fixed hidden md:block  left-0 right-0 w-full border-b-2 bg-white z-50 border-[#dbd3d3] pb-6 ">
+        <div class="w-[97%] mx-auto flex justify-between">
+            <div class="container">
+                <div class="navbar flex items-center justify-between pt-4">
+                    <div class="flex items-center justify-center">
+                        <div class="flex items-center">
+                            <img src="/src/images/icon/mainIcon.svg" alt="">
+                            <h3 class="font-hiraRegular text-lg lg:text-xl xl:text-2xl">سفرکن</h3>
+                        </div>
+                        <ul
+                            class="flex items-center justify-center gap-x-2.5 lg:gap-x-4 md:text-base child:text-lg xl:child:text-xl mr-2.5 lg:mr-4 transition-colors">
+                            <li class="hover:text-[#4E30FF]"><a href="#">هتل</a>
+                            </li>
+                            <li class="relative group">
+                                <div class="flex items-center">
+                                    <a href="#" class="hover:text-[#4E30FF]">تور خارجی</a>
+                                    <svg
+                                        class="w-6 h-6 pr-0.5 group-hover:rotate-90 group-hover:text-[#4E30FF] transition-all">
+                                        <use href="#chevron-down"></use>
+                                    </svg>
+                                </div>
+
+                                <ul  class="sub-menu-wrappers-foreign absolute child:text-xl border-2 border-gray-600  flex flex-col child:mx-auto top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible child:inline-block md:w-32 lg:w-40 space-y-3 p-4 bg-white dark:bg-zinc-700  transition-all text-zinc-700 text-base dark:text-white  tracking-normal rounded-2xl 
+                                left-1/2 transform -translate-x-1/2">
+
+                                </ul>
+                            </li>
+                            <li class="relative group">
+                                <div class="flex items-center">
+                                    <a href="#" class="hover:text-[#4E30FF]">تور داخلی</a>
+                                    <svg
+                                        class="w-6 h-6  group-hover:rotate-90 group-hover:text-[#4E30FF] transition-all text-black pr-1">
+                                        <use href="#chevron-down"></use>
+                                    </svg>
+                                </div>
+
+                                <ul id="" class="sub-menu-wrapper absolute child:text-xl border-2 border-gray-600  flex flex-col child:mx-auto top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible child:inline-flex md:w-32  lg:w-40 space-y-3 p-4 bg-white dark:bg-zinc-700  transition-all text-zinc-700 text-base dark:text-white  tracking-normal rounded-2xl 
+                                left-1/2 transform -translate-x-1/2">
+                            </li>
+                        </ul>
+                        </li>
+                        <li><a href="#" class="hover:text-[#4E30FF] transition-colors">سفرنامه</a>
+                        </li>
+                        <li><a href="#" class="hover:text-[#4E30FF] transition-colors">بیمه مسافرتی</a>
+                        </li>
+                        </ul>
+                        <div class="flex items-center relative mr-3 xl:mr-6">
+                            <svg id="search-btn"
+                                class="hidden cursor-pointer lg:block w-6 h-6 text-black absolute right-2 left-2">
+                                <use href="#searchBox"></use>
+                            </svg>
+                            <input id="desktop-input" type="text" placeholder="جستجو ..."
+                                class="search p-1.5 lg:pr-8 border border-gray-400 rounded-2xl md:w-32 lg:w-52 xl:w-60 transition-all duration-300 ease-in-out placeholder:text-black text-base focus:ring-2 focus:ring-[#5264FF] focus:border-[#5264FF] focus:outline-none" />
+
+                        </div>
+                    </div>
+                    <div class="gap-x-2 xl:gap-x-5 flex justify-center items-center">
+                        <a href="panelUser/orders.html"
+                            class="relative md:h-8 lg:w-10 md:w-8 lg:h-10 rounded-full bg-[#4E30FF] hover:opacity-85 transition-opacity inline-flex items-center justify-center mr-0.5">
+                            <svg class="w-5 h-5 text-white">
+                                <use href="#basket"></use>
+                            </svg>
+                            <span id="orders"
+                                class="flex items-center justify-center rounded-full w-4 h-4 text-xs -top-1 right-0 bg-gray-300 absolute">0</span>
+                        </a>
+                        <a  href="login.html"
+                            class="user-btn flex cursor-pointer items-center justify-center gap-x-1 rounded-3xl border lg:py-2 lg:px-4 xl:px-6 border-gray-800 transition-colors hover:bg-gray-600 child:hover:text-white">
+                            <svg class="md:w-8 md:h-8 m-1.5 lg:m-0 xl:w-6 xl:h-6 text-black">
+                                <use href="#user"></use>
+                            </svg>
+                            <span class="user-panel lg:block md:hidden md:text-[15px] lg:text-base xl:text-xl ">ثبت
+                                نام/ورود</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </header>
+    <!-- finish nav desktop -->
+
+    <!-- nav menu mobile -->
+    <div class="flex justify-between  md:hidden p-6 border-b-2 border-[#dbd3d3] pb-6 ">
+        <div class="nav-open-btn cursor-pointer">
+            <svg class="w-10 h-10 text-zinc-700 ">
+                <use href="#bars-3"></use>
+            </svg>
+        </div>
+        <div class="flex items-center ml-3">
+            <img src="/src/images/icon/mainIcon.svg" alt="">
+            <h3 class="font-hiraRegular text-2xl pr-2">سفر کن</h3>
+        </div>
+        
+    </div>
+
+    <div
+        class="nav-menu block md:hidden transition-all fixed top-0 -right-[485px] bg-white dark:bg-zinc-700 w-[60%] h-screen pb-3 px-4 z-40 overflow-y-auto">
+        <div class="flex items-center justify-between pt-2 border-b-2 border-b-gray-400 ">
+            <div class="nav-close-btn flex justify-center  ">
+                <svg class="w-12 h-12 cursor-pointer">
+                    <use href="#x-mark"></use>
+                </svg>
+            </div>
+            <div class="flex items-center ml-3">
+                <img src="/src/images/icon/mainIcon.svg" alt="">
+                <h3 class="font-hiraRegular text-2xl pr-2">سفر کن</h3>
+            </div>
+        </div>
+
+        <ul class="flex flex-col items-center justify-center space-y-6 child:text-xl">
+            <li class="pt-4"><a href="#">هتل</a>
+            </li>
+            <li class="relative">
+                <button class="menu-open transition-all flex items-center justify-center w-full">
+                    تور خارجی
+                    <svg class="w-6 h-6">
+                        <use href="#chevron-down"></use>
+                    </svg>
+                </button>
+                <ul
+                    class="sub-menu-wrappers-foreign submenu hidden mt-2 border borser-[1px] border-gray-600 space-y-2 bg-white text-black  rounded-xl p-4 w-40 shadow-md md:absolute md:top-full md:left-1/2 md:-translate-x-1/2 md:opacity-0 md:invisible  md:group-hover:opacity-100 md:group-hover:visible md:flex child:text-xl">
+                    
+                </ul>
+            </li>
+            <li class="relative">
+                <button class="menu-open flex items-center justify-center w-full">
+                    تور داخلی
+                    <svg class="w-6 h-6">
+                        <use href="#chevron-down"></use>
+                    </svg>
+                </button>
+                <ul
+                    class="sub-menu-wrapper submenu hidden mt-2 border border-gray-600 space-y-2 bg-white text-black  rounded-xl p-4 w-40 shadow-md md:absolute md:top-full md:left-1/2 md:-translate-x-1/2 md:opacity-0 md:invisible  md:group-hover:opacity-100 md:group-hover:visible md:flex child:text-xl  transition-all duration-300 ease-in-out">
+                    
+                </ul>
+            </li>
+
+            <li><a href="#">سفرنامه</a>
+            </li>
+            <li><a href="#">بیمه مسافرتی</a>
+            </li>
+        </ul>
+        <div class="flex items-center justify-center my-8 relative">
+            <input class="search p-2 pr-3 border border-gray-400 rounded-2xl w-48   font-hiraRegular  transition-all duration-300 ease-in-out 
+  placeholder:text-black text-base focus:ring-2 focus:ring-[#5264FF] focus:border-[#5264FF] focus:outline-none"
+                type="text" placeholder="جستجو...">
+        </div>
+        <a href="panelUser/orders.html"
+            class="inline-flex w-full items-center justify-center gap-x-2 mb-6 rounded-3xl border py-2 px-4 border-gray-800 transition-colors hover:bg-violet-700 child:hover:text-white">
+            <svg class="w-6 h-6">
+                <use href="#basket"></use>
+            </svg>
+            <span class="font-hiraRegular text-xl">سبد خرید</span>
+        </a>
+        <a href="login.html"
+            class="user-btn inline-flex w-full items-center justify-center gap-x-2 rounded-3xl border py-2 px-4 border-gray-800 transition-colors hover:bg-gray-600 child:hover:text-white">
+            <svg class="w-6 h-6 text-black ">
+                <use href="#user"></use>
+            </svg>
+            <span  class="user-panel font-iranBold text-xl">ثبت نام/ورود</span>
+        </a>
+    </div>
+    <!-- finish nav menu mobile -->
+
+    <!-- start main -->
+    <main class="md:pt-[120px]">
+        <div class="container">
+
+            <section class="popular-tours">
+                <div class="flex justify-between items-end mt-28 mb-16 relative">
+                    <div class="flex items-end gap-x-2 mt-8">
+                        <h2 class="text-xl md:text-3xl font-hiraBold">تمام تور ها</h2>
+                        <img src="src/images/icon/emoji_u1f5fc.png" alt="">
+                        <div
+                            class="hidden lg:flex items-center gap-x-6 child:tracking-tighter child:text-xl child:font-iranSemi">
+                            <a href="#" data-filter="all"
+                                class="hover:text-[#4E30FF] transition-colors tour-all-filter active-tour">همه تور
+                                ها</a>
+                            <a href="#" data-filter="europe"
+                                class="hover:text-[#4E30FF] transition-colors tour-all-filter">تور اروپا</a>
+                            <a href="#" data-filter="asia"
+                                class="hover:text-[#4E30FF] transition-colors tour-all-filter">تور آسیا</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- every tour box -->
+                <div id="all-tours-wrapper" class="grid grid-cols-12 gap-y-3 gap-x-3 xl:gap-y-3 justify-items-center">
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="src/js/index.js"></script>
+    <script type="module" src="src/js/register.js"></script>
+    <script type="module" src="src/js/panelUser/orders.js"></script>
+    <script type="module" src="src/js/allTours.js"></script>
+    <script type="module" src="src/js/funcs/header.js"></script>
+</body>
+
+
+
+</html>

@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    @font-face {
+        font-family: "hira";
+        src: local("gira"), url("../src/fonts/hira\ light.ttf") format("woff2");
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: "hira regular";
+        src: local("Dana"), url("../src/fonts/hira\ regular.ttf") format("woff2");
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: "hira bold";
+        src: local("Dana"), url("../src/fonts/hira\ bold.ttf") format("woff2");
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: "lemonod regular";
+        src: local("lemonod"), url("../src/fonts/Lemonada-Regular.ttf") format("woff2");
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: "iran black";
+        src: local("iran"), url("../src/fonts/IRAN_Black.ttf") format("woff2");
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: "iran semi";
+        src: local("iran"), url("../src/fonts/IRAN_SemiBold.ttf") format("woff2");
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: "iran bold";
+        src: local("iran"), url("../src/fonts/IRAN_Bold.ttf") format("woff2");
+        font-display: swap;
+    }
+
+
+}
+
+@layer components {
+    .submenu {
+        @apply flex-col text-sm text-zinc-600 dark:text-white flex items-center;
+    }
+
+    .tour-filter {
+        @apply relative;
+        /* این برای پوزیشن‌دهی صحیح ::after ضروری است */
+        /* اضافه کردن transition برای نرم شدن تغییرات خود لینک (مثل رنگ) */
+        transition: color 0.3s ease-in-out;
+
+        /* تعریف حالت پایه خط زیر متن (::after) */
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            /* خط از وسط شروع شود */
+            transform: translateX(-50%);
+            /* خط را در وسط نگه دارد */
+            width: 0;
+            /* در حالت عادی عرض خط صفر باشد (مخفی) */
+            height: 2px;
+            /* ارتفاع خط */
+            background-color: #4E30FF;
+            /* رنگ خط */
+
+            /* اضافه کردن transition برای نرم شدن حرکت و رشد خط */
+            transition: width 0.3s ease-in-out, left 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+    }
+
+    /* کلاس 'active-tour' که با کلیک به المنت اضافه می‌شود */
+    .active-tour {
+        @apply text-[#4E30FF];
+        /* تغییر رنگ متن لینک در حالت فعال */
+
+        /* **بخش اصلاح شده:** تعریف تغییرات ::after در حالت فعال */
+        /* &::after به معنی شبه‌المنت ::after مربوط به .active-tour است */
+        &::after {
+            width: 100%;
+            /* در حالت فعال عرض خط 100% شود */
+            left: 0;
+            /* اگر برای انیمیشن از چپ به راست استفاده میکنی */
+            transform: translateX(0);
+            /* اگر برای انیمیشن از transform استفاده میکنی */
+        }
+    }
+
+    .active-tour::after {
+        bottom: -6px;
+    }
+
+    .footer-active-line::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%) rotate(0deg);
+        width: 2px;
+        height: 1rem;
+        background-color: white;
+    }
+
+    .line-details-tour-interduce {
+        @apply after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-gray-300 relative pb-3
+    }
+
+    .line-details-tour {
+        @apply after:content-[''] after:absolute after:-bottom-6 after:left-0 after:w-full after:h-[1px] after:bg-gray-300 relative pb-3
+    }
+
+    .line-details-schedule {
+        @apply after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-[1px] after:bg-gray-300 relative
+    }
+
+    .line-details-price {
+        @apply after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-full after:h-[1px] after:bg-gray-300 relative
+    }
+
+    .toggle-content {
+        transition: max-height 0.5s ease-in-out, padding 0.3s;
+        max-height: 0;
+        overflow: hidden;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .toggle-content.active {
+        max-height: 500px;
+        /* یا بیشتر، بسته به طول محتوا */
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+
+    .toggle-icon.rotate {
+        transform: rotate(180deg);
+    }
+
+    .active-menu {
+        @apply relative before:content-[''] before:absolute before:right-0 before:top-0 before:h-full before:w-1 before:bg-violet-400 rounded-lg
+    }
+
+}

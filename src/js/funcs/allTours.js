@@ -119,6 +119,9 @@ const showAndGetDetailsTour = async () => {
   const deatailsWrapper = $.getElementById("deatails-wrapper");
   const getUrl = getUrlParams("id");
 
+  console.log(getUrl);
+  
+
   if(getUrl && getUrl !== null){
     let { data: tour, error } = await supabase
     .from('tours')
@@ -148,7 +151,7 @@ const showAndGetDetailsTour = async () => {
         </div>
         <div>
           <div class="relative mt-5">
-            <img class="rounded-3xl w-full h-64 sm:h-[500px] lg:h-[750px]" src="${tour.picture}" alt="">
+            <img class="rounded-3xl w-full h-64 sm:h-[500px] lg:h-[750px]" src="/${tour.picture}" alt="">
             <div
               class="absolute bottom-3 left-3 flex items-center bg-white rounded-3xl gap-x-2.5 py-1.5 sm:py-2 px-3 sm:px-5">
               <span id="which-country2" class="text-lg sm:text-2xl font-iranBold">${tour.name.slice(4)}</span>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دیدگاه‌ها</title>
+    <link rel="stylesheet" href="vendor/FontAwesome/FontAwesome.min.css">
+    <link rel="stylesheet" href="vendor/swiperSlider/swiper.css" />
+    <link rel="stylesheet" href="vendor/BootStrap/Bootstrap5.min.css">
+    <link rel="stylesheet" href="dist/output.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/create-course.css">
+  <script type="module" crossorigin src="/assets/adminComment-BzUPnX2b.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/main-DlnjkPKj.js">
+  <link rel="modulepreload" crossorigin href="/assets/public-iSzLbUbl.js">
+  <link rel="modulepreload" crossorigin href="/assets/tours-DvJjMD2i.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-CnWTIE-_.css">
+</head>
+
+<body class="bg-gray-100 font-iranSemi">
+    <div id="content" class="flex min-h-screen">
+        <svg id="admin-bars" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-12 mx-5 my-3 cursor-pointer">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M12 17.25h8.25" />
+        </svg>
+        <div id="sidebar"
+            class="translate-x-[110%] sm:-translate-x-0 w-64 h-[98%] fixed right-1.5 sm:right-3 top-1.5 sm:top-3 z-50 transition-all duration-300 bg-violet-950 shadow-2xl rounded-3xl p-2">
+            <div class="sidebar-header flex justify-between items-center py-4 px-4">
+                <div class="inline-flex w-full justify-between items-center">
+                    <div class="flex items-center justify-center">
+                        <span class="text-white text-2xl font-semibold">سفرکن</span>
+                        <a href="#"><img class="w-12" src="/images/icon/mainIcon.svg" alt="Logo"></a>
+                    </div>
+                    <svg id="x-mark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="3" stroke="#FFFBFB" class="size-10 sm:hidden block cursor-pointer">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </div>
+            </div>
+            <div class="sidebar-menu mt-6">
+                <ul>
+                    <li class="active-menu  click-menu">
+                        <a href="index.html"
+                            class="block py-3.5 px-6 text-base text-violet-100 bg-violet-800 rounded-lg transition-colors duration-200">
+                            <span>صفحه اصلی</span>
+                        </a>
+                    </li>
+                    <li class="my-2 click-menu">
+                        <a href="editAdmin.html"
+                            class="block py-3.5 px-6 text-base text-violet-300 hover:text-white transition-colors duration-200 hover:bg-violet-800 rounded-lg">
+                            <span>تغییر اطلاعات</span>
+                        </a>
+                    </li>
+                    <li class="my-2 click-menu">
+                        <a href="comment.html"
+                            class="block py-3.5 px-6 text-base text-violet-300 hover:text-white transition-colors duration-200 hover:bg-violet-800 rounded-lg">
+                            <span>دیدگاه‌ها</span>
+                        </a>
+                    </li>
+                    <li class="my-2 click-menu">
+                        <a href="users.html"
+                            class="block py-3.5 px-6 text-base text-violet-300 hover:text-white transition-colors duration-200 hover:bg-violet-800 rounded-lg">
+                            <span>کاربران</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div id="home" class="mt-20  sm:mt-0 col-10 absolute left-0  sm:w-[calc(100%-16rem)] w-full right-0 mr-auto transition-all duration-300">
+            <div class="container-fluid">
+                <div class="container mx-auto px-4">
+                    <div
+                        class="home-header p-3 border-2 border-primary mt-5 font-iranBlack text-2xl flex items-center justify-between bg-white rounded-xl shadow-md">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <span class="hidden lg:block font-iran text-lg text-gray-700">نام: </span>
+                            <span id="admin-name" class="text-primary text-base lg:text-lg"></span>
+                        </div>
+
+                        <div class="text-lg">
+                            پنل ادمین
+                        </div>
+
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <span class="hidden lg:block font-iran text-lg text-gray-700">شماره تلفن: </span>
+                            <span id="admin-phone" class="text-primary text-base lg:text-lg"></span>
+                        </div>
+                    </div>
+                     <div class="home-content-products-table overflow-x-auto mt-4">
+                            <table class="table w-full text-sm text-dark-text">
+                                <thead>
+                                    <tr class="bg-primary child:text-white">
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">شماره</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">ارسال کننده</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">پیام</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">تایید پیام</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">رد</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="comment-list">
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+
+</html>

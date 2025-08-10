@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لاگین</title>
+  <script type="module" crossorigin src="/assets/login-BjEgXLQM.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/main-DlnjkPKj.js">
+  <link rel="modulepreload" crossorigin href="/assets/public-iSzLbUbl.js">
+  <link rel="modulepreload" crossorigin href="/assets/orders-DJaCkc_u.js">
+  <link rel="modulepreload" crossorigin href="/assets/index-BfIsfNOD.js">
+  <link rel="modulepreload" crossorigin href="/assets/register-Bwy3ZBgc.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-CnWTIE-_.css">
+</head>
+
+<body class="bg-[#FFFBFB] font-iranSemi">
+    <svg class="hidden">
+        <svg id="eye-slash" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+        </svg>
+        <svg id="eye" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+        </svg>
+
+
+
+    </svg>
+
+    <main class="h-screen flex items-center justify-center">
+        <div class="flex flex-col-reverse lg:grid lg:grid-cols-12 gap-x-10 gap-y-12">
+            <div class="col-span-4">
+                <div class="flex items-center flex-col xl:block">
+                    <h2 class="text-4xl font-hiraBold mb-8 lg:mb-16">خوش آمدید</h2>
+
+                    <div class="w-full max-w-sm sm:max-w-md lg:max-w-xs xl:max-w-sm mx-auto">
+                        <div class="m-3 sm:m-0">
+                            <label class="text-2xl block mb-2.5">ورود</label>
+                            <input
+                                class="w-full outline-none rounded-3xl py-2.5 pr-3.5 border-2 border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                                type="email" placeholder="ایمیل" id="email">
+
+                            <div class="relative my-5">
+                                <div>
+                                    <input
+                                        class="w-full outline-none rounded-3xl py-2.5 pr-3.5 border-2 border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                                        type="password" placeholder="رمز عبور" id="password">
+                                    <svg
+                                        class="eye-slash toggle-password w-6 h-6 absolute left-2.5 bottom-3 opacity-55 cursor-pointer">
+                                        <use href="#eye-slash"></use>
+
+                                    </svg>
+                                    <svg
+                                        class="hidden eye toggle-password w-6 h-6 absolute left-2.5 bottom-3 opacity-55 cursor-pointer">
+                                        <use href="#eye"></use>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a id="login-btn"
+                            class="py-3 w-full inline-flex justify-center bg-primary font-hiraRegular rounded-[30px] text-white text-xl hover:opacity-70  transition-opacity"
+                            href="#">
+                            ارسال
+                        </a>
+                        <span class="font-iranSemi py-3.5 block text-center">رمز عبور خود را فراموش کرده اید؟ <a
+                                href="#" class="text-primary">بازیابی رمز عبور</a></span>
+                    </div>
+
+                    <div class="flex items-center justify-center relative my-6">
+                        <div class="flex-grow h-px bg-gray-400 min-w-[40px]"></div>
+
+                        <span class="mx-2 opacity-50 text-base lg:text-lg whitespace-nowrap">وارد شدن با</span>
+
+                        <div class="flex-grow h-px bg-gray-400 min-w-[40px]"></div>
+                    </div>
+
+                    <a href="#"
+                        class="flex items-center justify-center py-2.5 px-6 border border-gray-400 rounded-3xl gap-x-2.5 w-full max-w-sm sm:max-w-md lg:max-w-xs xl:max-w-sm mx-auto mt-6 mb-[14px] hover:border-primary hover:text-primary transition-colors">
+                        ورود با گوگل
+                        <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google logo"
+                            class="w-5 h-5">
+                    </a>
+
+                    <span
+                        class="font-iranSemi block text-center w-full max-w-sm sm:max-w-md lg:max-w-xs xl:max-w-sm mx-auto mb-24 sm:mb-0">قبلا
+                        عضو سفرکن نبودید؟ <a href="register.html" class="text-primary">ثبت نام</a></span>
+                </div>
+            </div>
+            <div class="col-span-8">
+                <div class="max-w-[600px] xl:max-w-[800px] pt-[6rem] px-3 xl:pt-0 max-h-[480px] xl:max-h-[580px]">
+                    <img class="rounded-[36px]" src="/images/image/login-picture.jpg" alt="">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+
+</html>

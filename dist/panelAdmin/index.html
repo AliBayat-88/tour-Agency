@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="vendor/FontAwesome/FontAwesome.min.css">
+    <link rel="stylesheet" href="vendor/swiperSlider/swiper.css" />
+    <link rel="stylesheet" href="vendor/BootStrap/Bootstrap5.min.css">
+    <link rel="stylesheet" href="dist/output.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/create-course.css">
+  <script type="module" crossorigin src="/assets/main-DlnjkPKj.js"></script>
+  <script type="module" crossorigin src="/assets/public-iSzLbUbl.js"></script>
+  <script type="module" crossorigin src="/assets/tours-DvJjMD2i.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CnWTIE-_.css">
+</head>
+
+<body class="bg-gray-100 font-iranSemi">
+    <div id="content" class="flex min-h-screen">
+        <svg id="admin-bars" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-12 mx-5 my-3 cursor-pointer">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M12 17.25h8.25" />
+        </svg>
+
+        <div id="sidebar"
+            class="translate-x-[110%] sm:-translate-x-0 w-64 h-[98%] fixed right-1.5 sm:right-3 top-1.5 sm:top-3 z-50 transition-all duration-300 bg-violet-950 shadow-2xl rounded-3xl p-2">
+            <div class="sidebar-header flex justify-between items-center py-4 px-4">
+                <div class="inline-flex w-full justify-between items-center">
+                    <div class="flex items-center justify-center">
+                        <span class="text-white text-2xl font-semibold">سفرکن</span>
+                        <a href="#"><img class="w-12" src="/images/icon/mainIcon.svg" alt="Logo"></a>
+                    </div>
+                    <svg id="x-mark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="3" stroke="#FFFBFB" class="size-10 sm:hidden block cursor-pointer">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </div>
+            </div>
+            <div class="sidebar-menu mt-6">
+                <ul>
+                    <li class="active-menu  click-menu">
+                        <a href="index.html"
+                            class="block py-3.5 px-6 text-base text-violet-100 bg-violet-800 rounded-lg transition-colors duration-200">
+                            <span>صفحه اصلی</span>
+                        </a>
+                    </li>
+                    <li class="my-2 click-menu">
+                        <a href="editAdmin.html"
+                            class="block py-3.5 px-6 text-base text-violet-300 hover:text-white transition-colors duration-200 hover:bg-violet-800 rounded-lg">
+                            <span>تغییر اطلاعات</span>
+                        </a>
+                    </li>
+                    <li class="my-2 click-menu">
+                        <a href="comment.html"
+                            class="block py-3.5 px-6 text-base text-violet-300 hover:text-white transition-colors duration-200 hover:bg-violet-800 rounded-lg">
+                            <span>دیدگاه‌ها</span>
+                        </a>
+                    </li>
+                    <li class="my-2 click-menu">
+                        <a href="users.html"
+                            class="block py-3.5 px-6 text-base text-violet-300 hover:text-white transition-colors duration-200 hover:bg-violet-800 rounded-lg">
+                            <span>کاربران</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div id="home"
+            class="mt-20  sm:mt-0 col-10 absolute left-0  sm:w-[calc(100%-16rem)] w-full right-0 mr-auto transition-all duration-300">
+            <div class="container-fluid">
+                <div class="container mx-auto px-4">
+
+                    <div
+                        class="home-header p-3 border-2 border-primary mt-5 font-iranBlack text-2xl flex items-center justify-between bg-white rounded-xl shadow-md">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <span class="hidden lg:block font-iran text-lg text-gray-700">نام: </span>
+                            <span id="admin-name" class="text-primary text-base lg:text-lg"></span>
+                        </div>
+
+                        <div class="text-lg">
+                            پنل ادمین
+                        </div>
+
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <span class="hidden lg:block font-iran text-lg text-gray-700">شماره تلفن: </span>
+                            <span id="admin-phone" class="text-primary text-base lg:text-lg"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid" id="home-content">
+                <div class="container mx-auto px-4">
+                    <div class="home-title font-lalezar text-xl sm:text-2xl mb-6 mt-6 text-gray-800">
+                        <span class="font-iranBlack">افزودن تور جدید</span>
+                    </div>
+                    <div class="form flex flex-wrap -mx-2.5">
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="name input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">نام
+                                    تور</label>
+                                <input type="text" id="tour-name" isValid="false"
+                                    placeholder="لطفا نام دوره را وارد کنید..."
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="price input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">قیمت
+                                    تور</label>
+                                <input type="text" id="tour-price" isValid="false"
+                                    placeholder="لطفا قیمت تور را وارد کنید..."
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-12 w-full px-2.5 mb-5">
+                            <div class="number input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">توضیحات
+                                    تور</label>
+                                <textarea id="tour-description" cols="30" rows="10"
+                                    placeholder="توضیحات تور را وارد کنید"
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"></textarea>
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="number input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">شروع تور
+                                </label>
+                                <input type="text" id="date-start" isValid="false" placeholder="مثال 1404/05/22..."
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="number input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">اتمام تور
+                                </label>
+                                <input type="text" id="date-end" isValid="false" placeholder="مثال 1404/05/29..."
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="number input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">تعداد
+                                    روز</label>
+                                <input type="text" id="days" isValid="false" placeholder="مثال 2"
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="number input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">تعداد
+                                    شب</label>
+                                <input type="text" id="nights" isValid="false" placeholder="مثال 4"
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="number input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">دسته‌بندی
+                                    تور</label>
+                                <select id="tour-continent"
+                                    class="category-list w-full rounded-lg border border-gray-300 p-2.5 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                    <option value="-1">دسته بندی مورد نظر را انتخاب کنید</option>
+                                    <option value="europe">اروپا</option>
+                                    <option value="asia">آسیا</option>
+                                </select>
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="number input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">امتیاز
+                                    تور</label>
+                                <input type="text" id="tour-score" isValid="false" placeholder="مثال 4.6..."
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="number input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">نام کشور مقصد
+                                    به انگلیسی</label>
+                                <input type="text" id="country-destination" isValid="false"
+                                    placeholder="مثال germany..."
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="number input">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">درصد تخفیف
+                                    تور</label>
+                                <input type="text" id="tour-offer" isValid="false"
+                                    placeholder="درصد تخفیف تور را وارد کنید: مثال 20..."
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <span class="error-message text-red-600 text-sm mt-1"></span>
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="file">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">عکس
+                                    تور</label>
+                                <input dir="rtl" type="file" id="tour-picture"
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                        <div class="col-6 w-full md:w-1/2 px-2.5 mb-5">
+                            <div class="file">
+                                <label class="input-title block font-semibold text-lg mb-2 text-gray-700">ایکون تور در
+                                    صفحه جزییات تور</label>
+                                <input type="file" id="tour-icon"
+                                    class="w-full rounded-lg border border-gray-300 p-2.5 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                        <button id="add-tour-btn"
+                            class="w-full p-3.5 hover:bg-opacity-70 transition inline-flex justify-center bg-[#5264FF] font-hiraRegular rounded-[30px] text-white text-xl ">
+                            اضافه کردن تور
+                        </button>
+                    </div>
+
+
+
+                    <div class="home-content-products bg-white shadow-md rounded-md my-16 p-4">
+                        <div class="home-content-products-title py-4 px-0 border-b-2 border-primary">
+                            <span class="text-2xl font-iranBlack text-gray-800">لیست <span class="text-signup-blue">تور
+                                    ها</span></span>
+                        </div>
+
+                        <form class="max-w-md mx-auto">
+                            <label for="default-search"
+                                class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                                    </svg>
+                                </div>
+                                <div class="mt-5">
+                                    <input dir="rtl" type="search" id="search-tour-list"
+                                        class="block w-full p-4 ps-10 border border-gray-300 rounded-lg bg-gray-50"
+                                        placeholder="اسم تور رو جستجو کنید" required />
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <div class="home-content-products-table overflow-x-auto mt-4">
+                            <table class="table w-full text-sm text-dark-text">
+                                <thead>
+                                    <tr class="bg-primary child:text-white">
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">شماره</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">نام تور</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">قیمت</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">تخفیف</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">دسته بندی</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">امتیاز</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">مدت زمان تور(شب و
+                                            روز)</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">ویرایش</th>
+                                        <th class="font-lalezar border-none p-3 text-center text-sm">حذف</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tour-list">
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+
+</html>

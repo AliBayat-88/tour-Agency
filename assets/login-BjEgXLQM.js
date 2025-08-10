@@ -1,0 +1,1 @@
+import"./main-DlnjkPKj.js";import{h as t,u as e}from"./index-BfIsfNOD.js";import{s as o}from"./public-iSzLbUbl.js";import"./register-Bwy3ZBgc.js";import"./orders-DJaCkc_u.js";window.addEventListener("DOMContentLoaded",()=>{document.getElementById("login-btn").addEventListener("click",n=>{t()?(n.preventDefault(),e()):o("رمز عبور یا ایمیل معتبر نمیباشد!","error","تلاش دوباره")})});

@@ -24,6 +24,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   basketelem.textContent = formatPriceInPersian(localStorage.getItem("count"))
 
   sendCommentBtn.addEventListener("click", e => {
+    e.preventDefault()
     submitUserComment()
 
   })

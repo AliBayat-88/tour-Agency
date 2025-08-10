@@ -1,7 +1,6 @@
 import { getUrlParams, showSwal } from "./public.js";
 import { supabase } from "../../../lib/supabaseClient.js";
 import { formatPriceInPersian, toPersianDigits, convertScoreToPersian } from "./public.js";
-import { data } from "autoprefixer";
 
 let $ = document;
 let statusFilter = null
@@ -116,24 +115,45 @@ const showAllTours = async () => {
 };
 
 const showAndGetDetailsTour = async () => {
-  const deatailsWrapper = $.getElementById("deatails-wrapper");
-  const getUrl = getUrlParams("id");
+  const deatailsWrapper = document.getElementById("deatails-wrapper");
+  const getUrl = new URLSearchParams(window.location.search).get("id");
 
-  console.log(getUrl);
-  
-
-  if(getUrl && getUrl !== null){
-    let { data: tour, error } = await supabase
-  let { data: tour, error } = await supabase
-    .from('tours')
-    .select('*')
-    .eq("id", getUrl)
-    .single();
-
-  if (error) {
-    console.error("Error fetching tour details:", error.message);
+  // چک کنید صفحه جزئیات هست یا نه
+  if (!deatailsWrapper) {
+    console.log('Details wrapper not found - not on details page');
     return;
   }
+
+  if (!getUrl || getUrl === null) {
+    console.log('No tour ID found in URL');
+    return;
+  }
+
+  try {
+    let { data: tour, error } = await supabase
+      .from('tours')
+      .select('*')
+      .eq("id", getUrl)
+      .single();
+
+    if (error) {
+      console.error("Error fetching tour details:", error.message);
+      deatailsWrapper.innerHTML = `
+        <div class="text-center text-red-500 p-8">
+          <p>خطا در بارگذاری اطلاعات تور</p>
+        </div>
+      `;
+      return;
+    }
+
+    if (!tour) {
+      deatailsWrapper.innerHTML = `
+        <div class="text-center p-8">
+          <p>تور مورد نظر یافت نشد</p>
+        </div>
+      `;
+      return;
+    }
 
   deatailsWrapper.insertAdjacentHTML("beforeend", `
         <div class="flex justify-between mt-10">
@@ -152,7 +172,7 @@ const showAndGetDetailsTour = async () => {
         </div>
         <div>
           <div class="relative mt-5">
-            <img class="rounded-3xl w-full h-64 sm:h-[500px] lg:h-[750px]" src="/${tour.picture}" alt="">
+            <img class="rounded-3xl w-full h-64 sm:h-[500px] lg:h-[750px]" src="${tour.picture}" alt="">
             <div
               class="absolute bottom-3 left-3 flex items-center bg-white rounded-3xl gap-x-2.5 py-1.5 sm:py-2 px-3 sm:px-5">
               <span id="which-country2" class="text-lg sm:text-2xl font-iranBold">${tour.name.slice(4)}</span>
@@ -366,7 +386,19 @@ const showAndGetDetailsTour = async () => {
     accordian()
 
   initializeTourDetails(tour);
+
+
+  } catch (error) {
+    console.error('Error in showAndGetDetailsTour:', error);
+    if (deatailsWrapper) {
+      deatailsWrapper.innerHTML = `
+        <div class="text-center text-red-500 p-8">
+          <p>خطا در بارگذاری صفحه</p>
+        </div>
+      `;
+    }
 };
+}
 
 const accordian = async () => {
   document.querySelectorAll(".line-details-schedule").forEach(header => {

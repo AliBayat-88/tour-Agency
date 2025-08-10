@@ -1,5 +1,5 @@
 import { getAndShowPupularTours, getAllComments, closeOrOpenComments, getAndShowMostSellTours, mostSellTursFilter, handleBasketClick, submitUserComment, scrollToCommentSection } from "./funcs/index.js";
-import { checkUserStatus, userLogin } from "./funcs/login.js";
+import { checkUserStatus } from "./funcs/login.js";
 import { formatPriceInPersian, manageSearchInputes } from "./funcs/public.js";
 
 window.handleBasketClick = handleBasketClick

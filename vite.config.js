@@ -22,7 +22,7 @@ export default defineConfig({
 
         // صفحات در پوشه panelUser
         userComment: resolve(__dirname, 'panelUser/comment.html'),
-        userEdit: resolve(__dirname, 'panelUser/editUserinfo.html'),
+        userEdit: resolve(__dirname, 'panelUser/editUserInfo.html'),
         userOrders: resolve(__dirname, 'panelUser/orders.html'),
       },
     },

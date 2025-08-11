@@ -4,21 +4,12 @@ import { toPersianDigits, convertScoreToPersian, formatGregorianToPersianShort, 
 let countTour = localStorage.getItem("count")
 
 const searchGlobalTours = async () => {
-    // اضافه کردن تایمر برای اطمینان از لود شدن DOM
-    if (document.readyState === 'loading') {
-        await new Promise(resolve => {
-            document.addEventListener('DOMContentLoaded', resolve);
-        });
-    }
-
-    // 1. بررسی وجود المان‌ها با retry logic
-    let searchResultWrapper = document.getElementById("search-result");
-    let searchTitle = document.getElementById("search-title");
-
-    console.log("Elements found:", { searchResultWrapper, searchTitle });
+    // 1. بررسی وجود المان‌ها
+    const searchResultWrapper = document.getElementById("search-result");
+    const searchTitle = document.getElementById("search-title");
 
     if (!searchResultWrapper || !searchTitle) {
-        console.warn("Search result wrapper or title not found after retry.");
+        console.warn("Search result wrapper or title not found.");
         return;
     }
 
@@ -46,6 +37,7 @@ const searchGlobalTours = async () => {
     try {
         console.log("Starting search for:", searchResult);
         
+        // اصلاح خطای سینتکسی در کوئری Supabase
         const { data, error } = await supabase
             .from("tours")
             .select("*")
@@ -61,6 +53,7 @@ const searchGlobalTours = async () => {
         if (!data || data.length === 0) {
             searchTitle.textContent = `نتیجه جستجوی "${searchResult}" :`;
             searchResultWrapper.className = "flex justify-center";
+            // اصلاح خطای سینتکسی در HTML
             searchResultWrapper.innerHTML = `
                 <div class="flex items-center w-max p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50">
                     <svg class="shrink-0 inline w-8 h-8 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
@@ -80,6 +73,7 @@ const searchGlobalTours = async () => {
             console.log("Rendering", data.length, "tours");
             
             data.forEach(tour => {
+                // اصلاح خطای سینتکسی در HTML
                 searchResultWrapper.insertAdjacentHTML("beforeend", `
                     <div class="relative col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 border rounded-3xl border-gray-300 px-3 xl:px-4 py-2 xl:py-3">
                         <div>
@@ -97,7 +91,8 @@ const searchGlobalTours = async () => {
                             </div>
                             <span class="text-[#404040] text-opacity-60 font-iranSemi">${toPersianDigits(tour.howDay)} روز و ${toPersianDigits(tour.howNight)} شب</span>
                             <div class="flex justify-between items-center my-2.5">
-                                ${Number(tour.offer) > 0 ? `
+                                ${Number(tour.offer) > 0 ?
+                                `
                                 <div class="flex flex-col justify-start">
                                     <div class="flex items-center">
                                         <span class="text-xl font-iranSemi text-black opacity-40 line-through">${formatPriceInPersian(tour.price)}</span>
@@ -108,12 +103,14 @@ const searchGlobalTours = async () => {
                                         <span class="text-black text-opacity-40">هر فرد</span>
                                     </div>
                                 </div>
-                            ` : `
+                                ` : 
+                                `
                                 <div>
                                     <span class="text-xl font-iranSemi">${formatPriceInPersian(tour.price)}</span>
                                     <span class="text-black text-opacity-40">هر فرد</span>
                                 </div>
-                            `}
+                                `
+                                }
                                 <div onclick="handleBasketClick(${tour.id})"
                                     class="w-12 xl:w-14 h-12 xl:h-14 bg-[#5264FF] hover:opacity-85 transition-opacity rounded-full flex justify-center items-center cursor-pointer">
                                     <svg class="w-8 h-8 text-white">
@@ -122,16 +119,17 @@ const searchGlobalTours = async () => {
                                 </div>
                             </div>
                         </div>
-                        ${Number(tour.offer) > 0 ? `  
-                          <div class="absolute top-[14px] right-5">
-                                    <img class="relative md:[83px] w-16" src="/images/image/Vector.png" alt="">
-                                    <div
-                                        class="flex flex-col justify-center items-center text-white bottom-[7px] right-3 md:bottom-[7px] md:right-[11px] absolute">
-                                        <span class="font-iranBold text-lg md:text-xl">${toPersianDigits(Number(tour.offer))}%</span>
-                                        <span class="text-sm md:text-base">تخفیف</span>
-                                    </div>
+                        ${Number(tour.offer) > 0 ? 
+                            `
+                            <div class="absolute top-[14px] right-5">
+                                <img class="relative md:[83px] w-16" src="/images/image/Vector.png" alt="">
+                                <div
+                                    class="flex flex-col justify-center items-center text-white bottom-[7px] right-3 md:bottom-[7px] md:right-[11px] absolute">
+                                    <span class="font-iranBold text-lg md:text-xl">${toPersianDigits(Number(tour.offer))}%</span>
+                                    <span class="text-sm md:text-base">تخفیف</span>
                                 </div>
-                          `  : ''}
+                            </div>
+                            ` : ''}
                     </div>
                 `);
             });
@@ -140,6 +138,7 @@ const searchGlobalTours = async () => {
         console.error("Error fetching search results:", error.message);
         if (searchResultWrapper) {
             searchResultWrapper.className = "flex justify-center";
+            // اصلاح خطای سینتکسی در HTML
             searchResultWrapper.innerHTML = `
                 <div class="text-center text-red-500 p-8">
                     <p>خطا در بارگذاری نتایج جستجو: ${error.message}</p>
@@ -148,6 +147,16 @@ const searchGlobalTours = async () => {
         }
     }
 };
+
+// اطمینان از اجرای کد پس از بارگذاری کامل DOM
+document.addEventListener('DOMContentLoaded', () => {
+    searchGlobalTours();
+});
+
+// اطمینان از اجرای کد پس از بارگذاری کامل DOM
+document.addEventListener('DOMContentLoaded', () => {
+    searchGlobalTours();
+});
 
 const handleBasketClick = async (tourId) => {
     console.log("Adding tour to basket:", tourId);

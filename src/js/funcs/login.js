@@ -49,6 +49,7 @@ const passwordInput = document.getElementById("password")
 }
 
 const handleLoginValudation = () => {
+    const emailInput = document.getElementById("email")
 
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return (emailRegex.test(emailInput.value.trim()))

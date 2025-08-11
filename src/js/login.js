@@ -4,6 +4,7 @@ import { managePasswordInputes } from "./funcs/register.js";
 
 window.addEventListener("DOMContentLoaded", () => {
     const loginBtn = document.getElementById("login-btn")
+    
 
     loginBtn.addEventListener("click", e => {
         if (handleLoginValudation()) {

@@ -27,7 +27,6 @@ window.addEventListener("DOMContentLoaded", async () => {
 })
 
 window.handleCommentSubmit = async () => {
-    console.log("Button clicked via onclick!")
     await submitUserComment()
 }
 

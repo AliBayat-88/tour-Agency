@@ -120,12 +120,10 @@ const showAndGetDetailsTour = async () => {
 
   // چک کنید صفحه جزئیات هست یا نه
   if (!deatailsWrapper) {
-    console.log('Details wrapper not found - not on details page');
     return;
   }
 
   if (!getUrl || getUrl === null) {
-    console.log('No tour ID found in URL');
     return;
   }
 

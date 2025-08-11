@@ -450,7 +450,6 @@ const getAllComments = async (status) => {
 
 
 const submitUserComment = async () => {
-   console.log("submitUserComment function called") // برای debug
     
     try {
         // دریافت اطلاعات کاربر
@@ -491,7 +490,6 @@ const submitUserComment = async () => {
         const email = userInfo.email;
         const body = commentTextInput.value.trim();
 
-        console.log("Form values:", { name, username, email, body }); // برای debug
 
         // اعتبارسنجی فیلدها
         if (!name || !username || !email || !body) {
@@ -510,8 +508,6 @@ const submitUserComment = async () => {
             profile_avatar: 'https://thxzgloofewcbsmkfjsy.supabase.co/storage/v1/object/public/tour-picture//profile2.jpg',
         };
         
-        console.log("Inserting comment:", commentToInsert); // برای debug
-        
         // ارسال نظر به پایگاه داده
         const { data, error } = await supabase
             .from("comments")
@@ -523,7 +519,6 @@ const submitUserComment = async () => {
             throw error;
         }
 
-        console.log("Comment inserted successfully:", data); // برای debug
 
         // نمایش پیام موفقیت
         await showSwal("نظر شما با موفقیت ثبت شد و پس از تایید ادمین نمایش داده خواهد شد.", "success", "باشه");

@@ -4,7 +4,6 @@ import { toPersianDigits, convertScoreToPersian, formatGregorianToPersianShort, 
 let countTour = localStorage.getItem("count")
 
 const searchGlobalTours = async () => {
-    // 1. بررسی وجود المان‌ها
     const searchResultWrapper = document.getElementById("search-result");
     const searchTitle = document.getElementById("search-title");
 
@@ -14,9 +13,7 @@ const searchGlobalTours = async () => {
     }
 
     const searchResult = new URLSearchParams(window.location.search).get("resultSearch");
-    console.log("Search term:", searchResult);
     
-    // 2. بررسی دقیق مقدار جستجو
     if (!searchResult || searchResult.trim() === '') {
         searchTitle.textContent = "نتیجه جستجو:";
         searchResultWrapper.className = "flex justify-center";
@@ -35,21 +32,17 @@ const searchGlobalTours = async () => {
     }
 
     try {
-        console.log("Starting search for:", searchResult);
         
-        // اصلاح خطای سینتکسی در کوئری Supabase
         const { data, error } = await supabase
             .from("tours")
             .select("*")
             .ilike("name", `%${searchResult}%`);
 
-        console.log("Search results:", { data, error });
 
         if (error) {
             throw error;
         }
 
-        // 3. نمایش نتایج
         if (!data || data.length === 0) {
             searchTitle.textContent = `نتیجه جستجوی "${searchResult}" :`;
             searchResultWrapper.className = "flex justify-center";
@@ -70,7 +63,6 @@ const searchGlobalTours = async () => {
             searchResultWrapper.className = "grid grid-cols-12 gap-y-3 gap-x-3 justify-items-center";
             searchResultWrapper.innerHTML = '';
             
-            console.log("Rendering", data.length, "tours");
             
             data.forEach(tour => {
                 // اصلاح خطای سینتکسی در HTML
@@ -138,7 +130,6 @@ const searchGlobalTours = async () => {
         console.error("Error fetching search results:", error.message);
         if (searchResultWrapper) {
             searchResultWrapper.className = "flex justify-center";
-            // اصلاح خطای سینتکسی در HTML
             searchResultWrapper.innerHTML = `
                 <div class="text-center text-red-500 p-8">
                     <p>خطا در بارگذاری نتایج جستجو: ${error.message}</p>
@@ -148,22 +139,18 @@ const searchGlobalTours = async () => {
     }
 };
 
-// اطمینان از اجرای کد پس از بارگذاری کامل DOM
 document.addEventListener('DOMContentLoaded', () => {
     searchGlobalTours();
 });
 
-// اطمینان از اجرای کد پس از بارگذاری کامل DOM
 document.addEventListener('DOMContentLoaded', () => {
     searchGlobalTours();
 });
 
 const handleBasketClick = async (tourId) => {
-    console.log("Adding tour to basket:", tourId);
     
     const basketelem = document.getElementById("orders");
 
-    // بررسی وجود المان
     if (!basketelem) {
         console.warn("Basket element not found");
         return;

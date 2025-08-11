@@ -15,7 +15,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
     })
     
-    console.log(passwordInput);
 
     managePasswordInputes()
 

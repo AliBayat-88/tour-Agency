@@ -48,6 +48,8 @@ window.addEventListener("DOMContentLoaded", async () => {
 
 })
 
+submitUserComment()
+
 
 //////////////////////////////////////
 

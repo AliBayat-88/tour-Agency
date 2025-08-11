@@ -450,27 +450,29 @@ const getAllComments = async (status) => {
 
 
 const submitUserComment = async () => {
-    // دریافت اطلاعات کاربر
-    const { data: { user }, error: userError } = await supabase.auth.getUser();
-    if (userError || !user) {
-        console.error("Error getting user or user not logged in for comment submission:", userError?.message || "User not found.");
-        await showSwal("برای ثبت نظر، لطفاً ابتدا وارد حساب کاربری خود شوید.", "error", "باشه");
-        return; 
-    }
-    const userId = user.id; 
-
-    // دریافت المان‌های فرم
-    const commentUsernameInput = document.getElementById("comment-user-name");
-    const commentTextInput = document.getElementById("comment-text");
-
-    // بررسی وجود المان‌ها
-    if (!commentUsernameInput || !commentTextInput) {
-        console.error("Comment form elements not found");
-        await showSwal("خطا در دریافت فرم نظرات!", "error", "باشه");
-        return;
-    }
-
+   console.log("submitUserComment function called") // برای debug
+    
     try {
+        // دریافت اطلاعات کاربر
+        const { data: { user }, error: userError } = await supabase.auth.getUser();
+        if (userError || !user) {
+            console.error("Error getting user or user not logged in for comment submission:", userError?.message || "User not found.");
+            await showSwal("برای ثبت نظر، لطفاً ابتدا وارد حساب کاربری خود شوید.", "error", "باشه");
+            return; 
+        }
+        const userId = user.id; 
+
+        // دریافت المان‌های فرم
+        const commentUsernameInput = document.getElementById("comment-user-name");
+        const commentTextInput = document.getElementById("comment-text");
+
+        // بررسی وجود المان‌ها
+        if (!commentUsernameInput || !commentTextInput) {
+            console.error("Comment form elements not found");
+            await showSwal("خطا در دریافت فرم نظرات!", "error", "باشه");
+            return;
+        }
+
         // دریافت اطلاعات پروفایل کاربر
         const { data: userInfo, error: err } = await supabase
             .from("profile")
@@ -489,11 +491,16 @@ const submitUserComment = async () => {
         const email = userInfo.email;
         const body = commentTextInput.value.trim();
 
+        console.log("Form values:", { name, username, email, body }); // برای debug
+
         // اعتبارسنجی فیلدها
         if (!name || !username || !email || !body) {
             await showSwal("لطفاً تمام فیلدهای نام، نام کاربری، و نظر را پر کنید.", "warning", "باشه");
             return;
         }
+
+        // نمایش loading
+        await showSwal("در حال ارسال نظر...", "info", null, true); // loading
 
         // ایجاد شیء نظر
         const commentToInsert = {
@@ -506,6 +513,8 @@ const submitUserComment = async () => {
             profile_avatar: 'https://thxzgloofewcbsmkfjsy.supabase.co/storage/v1/object/public/tour-picture//profile2.jpg',
         };
         
+        console.log("Inserting comment:", commentToInsert); // برای debug
+        
         // ارسال نظر به پایگاه داده
         const { data, error } = await supabase
             .from("comments")
@@ -516,6 +525,8 @@ const submitUserComment = async () => {
         if (error) {
             throw error;
         }
+
+        console.log("Comment inserted successfully:", data); // برای debug
 
         // نمایش پیام موفقیت
         await showSwal("نظر شما با موفقیت ثبت شد و پس از تایید ادمین نمایش داده خواهد شد.", "success", "باشه");

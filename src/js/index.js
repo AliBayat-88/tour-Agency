@@ -10,7 +10,6 @@ window.addEventListener("DOMContentLoaded", async () => {
   checkUserStatus()
   const registerBtn = document.getElementById("register-btn")
   const basketelem = document.getElementById("orders");
-  const sendCommentBtn = document.getElementById("send-comment-btn")
 
   await Promise.all([getAndShowPupularTours(),
   getAllComments(),
@@ -20,16 +19,6 @@ window.addEventListener("DOMContentLoaded", async () => {
   mostSellTursFilter()
   basketelem.textContent = formatPriceInPersian(localStorage.getItem("count"))
 
-  // فیکس اصلی - هر دو event رو handle کن
-  if (sendCommentBtn) {
-    // جلوگیری از submit شدن فرم
-    sendCommentBtn.addEventListener("click", async (e) => {
-      e.preventDefault()
-      e.stopPropagation()
-      console.log("Button clicked - preventing default") // برای debug
-      await submitUserComment()
-    })
-  }
 
   manageSearchInputes()
   scrollToCommentSection()
@@ -37,6 +26,10 @@ window.addEventListener("DOMContentLoaded", async () => {
 
 })
 
+window.handleCommentSubmit = async () => {
+    console.log("Button clicked via onclick!")
+    await submitUserComment()
+}
 
 
 

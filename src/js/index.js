@@ -11,7 +11,6 @@ window.addEventListener("DOMContentLoaded", async () => {
   const registerBtn = document.getElementById("register-btn")
   const basketelem = document.getElementById("orders");
   const sendCommentBtn = document.getElementById("send-comment-btn")
-  const commentForm = document.querySelector('form') // اگر فرم داری
 
   await Promise.all([getAndShowPupularTours(),
   getAllComments(),
@@ -32,26 +31,12 @@ window.addEventListener("DOMContentLoaded", async () => {
     })
   }
 
-  // اگر فرم داری، اینم اضافه کن
-  if (commentForm) {
-    commentForm.addEventListener("submit", (e) => {
-      e.preventDefault()
-      e.stopPropagation()
-      console.log("Form submit prevented") // برای debug
-      return false
-    })
-  }
-
   manageSearchInputes()
   scrollToCommentSection()
 
 
 })
 
-submitUserComment()
-
-
-//////////////////////////////////////
 
 
 

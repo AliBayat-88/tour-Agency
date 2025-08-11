@@ -12,15 +12,8 @@ const searchGlobalTours = async () => {
     }
 
     // 1. بررسی وجود المان‌ها با retry logic
-    let searchResultWrapper = document.getElementById("serach-result");
+    let searchResultWrapper = document.getElementById("search-result");
     let searchTitle = document.getElementById("search-title");
-
-    // اگر المان‌ها پیدا نشدند، کمی صبر کن و دوباره تلاش کن
-    if (!searchResultWrapper || !searchTitle) {
-        await new Promise(resolve => setTimeout(resolve, 100));
-        searchResultWrapper = document.getElementById("serach-result");
-        searchTitle = document.getElementById("search-title");
-    }
 
     console.log("Elements found:", { searchResultWrapper, searchTitle });
 

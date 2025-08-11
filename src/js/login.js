@@ -1,5 +1,6 @@
 import { userLogin, handleLoginValudation } from "./funcs/login.js";
-import { showSwal } from "./funcs/public.js";
+import {  showSwal } from "./funcs/public.js";
+import { managePasswordInputes } from "./funcs/register.js";
 
 window.addEventListener("DOMContentLoaded", () => {
     const loginBtn = document.getElementById("login-btn")
@@ -13,5 +14,11 @@ window.addEventListener("DOMContentLoaded", () => {
         }
 
     })
+    
+    console.log(passwordInput);
+
+    managePasswordInputes()
 
 })
+
+

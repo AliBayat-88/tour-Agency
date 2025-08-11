@@ -499,9 +499,6 @@ const submitUserComment = async () => {
             return;
         }
 
-        // نمایش loading
-        await showSwal("در حال ارسال نظر...", "info", null, true); // loading
-
         // ایجاد شیء نظر
         const commentToInsert = {
             user_id: userId,

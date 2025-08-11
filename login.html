@@ -43,15 +43,14 @@
                                     <input
                                         class="w-full outline-none rounded-3xl py-2.5 pr-3.5 border-2 border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20"
                                         type="password" placeholder="رمز عبور" id="password">
-                                    <svg
-                                        class="eye-slash toggle-password w-6 h-6 absolute left-2.5 bottom-3 opacity-55 cursor-pointer">
-                                        <use href="#eye-slash"></use>
-
-                                    </svg>
-                                    <svg
-                                        class="hidden eye toggle-password w-6 h-6 absolute left-2.5 bottom-3 opacity-55 cursor-pointer">
-                                        <use href="#eye"></use>
-                                    </svg>
+                                    <div class="absolute left-2.5 bottom-3">
+                                        <svg class="eye-slash w-6 h-6 opacity-55 cursor-pointer toggle-password">
+                                            <use href="#eye-slash"></use>
+                                        </svg>
+                                        <svg class="eye hidden w-6 h-6 opacity-55 cursor-pointer toggle-password">
+                                            <use href="#eye"></use>
+                                        </svg>
+                                    </div>
                                 </div>
                             </div>
                         </div>

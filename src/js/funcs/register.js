@@ -92,7 +92,36 @@ const userSignup = async () => {
     }
 };
 
+const managePasswordInputes = async () => {
+    const togglePasswordIcons = document.querySelectorAll(".toggle-password");
+
+if (togglePasswordIcons.length > 0) {
+  togglePasswordIcons.forEach(icon => {
+    icon.addEventListener("click", () => {
+      const parentDiv = icon.closest(".relative");
+      const passwordInput = icon.closest(".relative").querySelector('input[type="password"], input[type="text"]');
+
+      const eyeSlashIcon = parentDiv?.querySelector(".eye-slash");
+      const eyeIcon = parentDiv?.querySelector(".eye");
+
+      if (passwordInput && eyeSlashIcon && eyeIcon) {
+        const isPasswordType = passwordInput.type === "password";
+        passwordInput.type = isPasswordType ? "text" : "password";
+
+        if (isPasswordType) {
+          eyeSlashIcon.classList.add("hidden");
+          eyeIcon.classList.remove("hidden");
+        } else {
+          eyeSlashIcon.classList.remove("hidden");
+          eyeIcon.classList.add("hidden");
+        }
+      }
+    });
+  });
+}
+}
+
 
 export {
-    setupUser, userSignup
+    setupUser, userSignup,managePasswordInputes
 }

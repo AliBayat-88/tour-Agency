@@ -1,4 +1,4 @@
-import { getUrlParams, showSwal } from "./public.js";
+import { showSwal } from "./public.js";
 import { supabase } from "../../../lib/supabaseClient.js";
 import { formatPriceInPersian, toPersianDigits, convertScoreToPersian } from "./public.js";
 
@@ -35,84 +35,348 @@ const skeletonHTML = `
     </div>
 `;
 
+function clearExistingTimerForElement(el) {
+  if (!el) return;
+  const existing = el.dataset._timerId;
+  if (existing) {
+    try { clearInterval(Number(existing)); } catch (e) {}
+    delete el.dataset._timerId;
+  }
+}
+
+function updateUIToNoOffer_AllTours(tourId, originalPrice) {
+  const card = document.querySelector(`[data-tour-id-card="${tourId}"]`);
+  if (!card) return;
+
+  const badge = card.querySelector(".offer-badge");
+  if (badge) badge.remove();
+
+  const timer = card.querySelector(".offer-timer");
+  if (timer) timer.remove();
+
+  const priceBlock = card.querySelector(".price-block");
+  if (priceBlock) {
+    priceBlock.classList.remove("line-details-price");
+    priceBlock.innerHTML = `
+      <div>
+        <span class="text-xl font-iranSemi">${formatPriceInPersian(originalPrice)}</span>
+        <span class="text-black text-opacity-40">هر فرد</span>
+      </div>
+
+      <div onclick="handleBasketClick(${tourId})"
+        class="w-12 xl:w-14 h-12 xl:h-14 bg-[#5264FF] hover:opacity-85 transition-opacity rounded-full flex justify-center items-center cursor-pointer">
+        <svg class="w-8 h-8 text-white"><use href="#plus"></use></svg>
+      </div>
+    `;
+  }
+}
+
+function startDiscountTimer_AllTours(elementId, endDateISO, tour) {
+  const el = document.getElementById(elementId);
+  if (!el || !endDateISO) return;
+
+  clearExistingTimerForElement(el);
+
+  const endTs = new Date(endDateISO).getTime();
+  if (Number.isNaN(endTs)) return;
+
+  const tick = async () => {
+    const now = Date.now();
+    const distance = endTs - now;
+
+    if (distance <= 0) {
+      const id = el.dataset._timerId;
+      if (id) { clearInterval(Number(id)); delete el.dataset._timerId; }
+
+      el.innerHTML = `<span class="text-red-600 font-iranBold text-base">تخفیف به پایان رسید!</span>`;
+
+      try {
+        const { error: updErr } = await supabase
+          .from("tours")
+          .update({ offer: 0, discount_end_date: null })
+          .eq("id", tour.id);
+
+        if (updErr) console.warn("Failed to update tour offer on server:", updErr);
+      } catch (e) {
+        console.warn("Server update failed on offer end:", e);
+      }
+
+      updateUIToNoOffer_AllTours(tour.id, Number(tour.price ?? 0));
+      return;
+    }
+
+    const totalHours = Math.floor(distance / (1000 * 60 * 60));
+    const minutes    = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds    = Math.floor((distance % (1000 * 60)) / 1000);
+
+    const hh = toPersianDigits(String(totalHours).padStart(2, "0"));
+    const mm = toPersianDigits(String(minutes   ).padStart(2, "0"));
+    const ss = toPersianDigits(String(seconds   ).padStart(2, "0"));
+
+    el.innerHTML = `<span class="font-iranBold text-xl">${hh}:${mm}:${ss}</span>`;
+  };
+
+  tick();
+  const intervalId = setInterval(tick, 1000);
+  el.dataset._timerId = String(intervalId);
+}
+
 const showAllTours = async () => {
-  allToursWrapper.innerHTML = '';
+  const allToursWrapper = document.getElementById("all-tours-wrapper");
+
+
+  allToursWrapper.innerHTML = "";
   for (let i = 0; i < 8; i++) {
     allToursWrapper.insertAdjacentHTML("beforeend", skeletonHTML);
   }
 
-  let { data: tours, error } = await supabase
-    .from('tours')
-    .select('*');
-
+  const { data: tours, error } = await supabase
+    .from("tours")
+    .select("id, name, picture, price, offer, timeOffer, howDay, howNight, score, booked_count, discount_end_date");
 
   if (error) {
-    console.error("Error fetching tours:", error.message);
+    console.error("Error fetching tours:", error);
+    allToursWrapper.innerHTML = `<p class="text-center text-red-500 w-full">خطا در بارگذاری تورها.</p>`;
     return;
   }
 
-  allToursWrapper.textContent = ''
-  tours.forEach(tour => {
-    allToursWrapper.insertAdjacentHTML("beforeend", `
-            <div
-                class="relative col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 border rounded-3xl border-gray-300 px-3 xl:px-4 py-2 xl:py-3">
-                <div>
-                    <a href="tourDetails.html?id=${tour.id}" class="">
-                        <img class="rounded-3xl" src="${tour.picture}" alt="${tour.name}">
-                    </a>
-                    <div class="flex justify-between items-center my-2.5">
-                        <h3 class="text-xl font-iranSemi">${tour.name}</h3>
-                        <div>
-                            <span class="flex items-center gap-x-1">
-                                <img class="w-6 h-6" src="/images/icon/icons8-star-48.png" alt="">
-                                <span class="text-xl text-[#404040] font-iranSemi">${convertScoreToPersian(tour.score)}</span>
-                            </span>
-                        </div>
-                    </div>
-                    <span class="text-[#404040] text-opacity-60 font-iranSemi">${toPersianDigits(tour.howDay)} روز و ${toPersianDigits(tour.howNight)} شب</span>
-                    
-                    <div class="flex justify-between items-center my-2.5">
-                        ${Number(tour.offer) > 0 ? `
-                            <div class="flex flex-col justify-start">
-                                <div class="flex items-center">
-                                    <span class="text-xl font-iranSemi text-black opacity-40 line-through">${formatPriceInPersian(tour.price)}</span>
-                                    <span class="text-black text-opacity-40 pr-1">هر فرد</span>
-                                </div>
-                                <div>
-                                    <span class="text-xl font-iranSemi text-[#5264FF]">${formatPriceInPersian(tour.price - (tour.price * Number(tour.offer) / 100))}</span>
-                                    <span class="text-black text-opacity-40">هر فرد</span>
-                                </div>
-                            </div>
-                        ` : `
-                            <div>
-                                <span class="text-xl font-iranSemi">${formatPriceInPersian(tour.price)}</span>
-                                <span class="text-black text-opacity-40">هر فرد</span>
-                            </div>
-                        `}
-                        
-                        <div onclick = "handleBasketClick(${tour.id})"
-                                class="w-12 xl:w-14 h-12 xl:h-14 bg-[#5264FF] hover:opacity-85 transition-opacity rounded-full flex justify-center items-center cursor-pointer">
-                                <svg class="w-8 h-8 text-white">
-                                    <use href="#plus"></use>
-                                </svg>
-                            </div>
-                    </div>
-                </div>
+  allToursWrapper.innerHTML = "";
+  if (!Array.isArray(tours) || tours.length === 0) {
+    allToursWrapper.insertAdjacentHTML("beforeend", `<p class="text-center w-full">فعلاً توری وجود ندارد.</p>`);
+    return;
+  }
 
-                ${Number(tour.offer) > 0 ? `  
-                      <div class="absolute top-[14px] right-5">
-                                <img class="relative md:[83px] w-16" src="/images/image/Vector.png" alt="">
-                                <div
-                                    class="flex flex-col justify-center items-center text-white bottom-[7px] right-3 md:bottom-[7px] md:right-[11px] absolute">
-                                    <span class="font-iranBold text-lg md:text-xl">${toPersianDigits(Number(tour.offer))}%</span>
-                                    <span class="text-sm md:text-base">تخفیف</span>
-                                </div>
-                            </div>
-                      `  : ''}
+  for (const tour of tours) {
+    const originalPrice   = Number(tour.price ?? 0);
+    const offerPercentage = Number(tour.offer ?? 0);
+    const hasOffer        = offerPercentage > 0;
+    const discountedPrice = Math.round(originalPrice - (originalPrice * offerPercentage / 100));
+
+    const cardHTML = `
+      <div data-tour-id-card="${tour.id}" data-original-price="${originalPrice}"
+           class="relative col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 border rounded-3xl border-gray-300 px-3 xl:px-4 py-2 xl:py-3 hover:shadow-lg transition-shadow duration-300 group">
+        <div>
+          <a href="tourDetails.html?id=${tour.id}">
+            <img class="rounded-3xl object-cover group-hover:scale-105 transition-transform duration-500" src="${tour.picture}" alt="${tour.name}">
+          </a>
+
+          <div class="flex justify-between items-center my-2.5">
+            <h3 class="text-xl font-iranSemi">${tour.name}</h3>
+            <div>
+              <span class="flex  gap-x-1">
+                <img class="w-6 h-6" src="/images/icon/icons8-star.gif" alt="">
+                <span class="text-xl text-[#404040] font-iranSemi">${convertScoreToPersian(tour.score)}</span>
+              </span>
             </div>
-        `);
-  });
+          </div>
+
+          <div class="flex items-center justify-between py-2.5">
+            <span class="text-[#404040] text-opacity-60 font-iranSemi">${toPersianDigits(tour.howDay)} روز و ${toPersianDigits(tour.howNight)} شب</span>
+            <div class="text-[#404040] flex justify-center items-start gap-x-0.5 text-opacity-60 font-iranSemi">
+              <img class="w-5 h-5" src="/images/icon/icons8-user-30.png" alt="">
+              <span class="people-registered text-lg">${formatPriceInPersian(tour.booked_count)}</span>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center my-2.5 ${hasOffer ? "line-details-price" : ""} pb-1 price-block">
+            ${
+              hasOffer
+                ? `
+                  <div class="flex flex-col justify-start">
+                    <div class="flex items-center">
+                      <span class="text-xl font-iranSemi text-black opacity-40 line-through">${formatPriceInPersian(originalPrice)}</span>
+                      <span class="text-black text-opacity-40 pr-1">هر فرد</span>
+                    </div>
+                    <div>
+                      <span class="text-xl font-iranSemi text-[#5264FF]">
+                        ${formatPriceInPersian(discountedPrice)}
+                      </span>
+                      <span class="text-black text-opacity-40">هر فرد</span>
+                    </div>
+                  </div>`
+                : `
+                  <div>
+                    <span class="text-xl font-iranSemi">${formatPriceInPersian(originalPrice)}</span>
+                    <span class="text-black text-opacity-40">هر فرد</span>
+                  </div>
+                `
+            }
+
+            <div onclick="handleBasketClick(${tour.id})"
+              class="w-12 xl:w-14 h-12 xl:h-14 bg-[#5264FF] hover:opacity-85 transition-opacity rounded-full flex justify-center items-center cursor-pointer">
+              <svg class="w-8 h-8 text-white"><use href="#plus"></use></svg>
+            </div>
+          </div>
+        </div>
+
+        ${
+          hasOffer
+            ? `
+              <div class="absolute top-[14px] right-5 offer-badge">
+                <img class="relative md:[83px] w-16" src="/images/image/Vector.png" alt="">
+                <div class="flex flex-col justify-center items-center text-white bottom-[7px] right-3 md:bottom-[7px] md:right-[11px] absolute">
+                  <span class="font-iranBold text-lg md:text-xl">${toPersianDigits(offerPercentage)}%</span>
+                  <span class="text-sm md:text-base">تخفیف</span>
+                </div>
+              </div>
+
+              <div class="flex justify-center items-center py-4">
+                <div class="flex-grow h-[1px] bg-[#ff8f50] mx-4"></div>
+                <div id="all-timer-${tour.id}" class="offer-timer text-[#ff8f50] font-iranBold text-xl leading-tight"></div>
+                <div class="flex-grow h-[1px] bg-[#ff8f50] mx-4"></div>
+              </div>
+            `
+            : ``
+        }
+      </div>
+    `;
+
+    allToursWrapper.insertAdjacentHTML("beforeend", cardHTML);
+
+    // تعیین endDateISO: اول از discount_end_date استفاده کن، در غیر این صورت اگر timeOffer داری از حالا + hours بساز
+    let endDateISO = null;
+    if (tour.discount_end_date) {
+      endDateISO = tour.discount_end_date;
+    } else if (tour.timeOffer && Number(tour.timeOffer) > 0) {
+      endDateISO = new Date(Date.now() + Number(tour.timeOffer) * 3600 * 1000).toISOString();
+    }
+
+    if (hasOffer && endDateISO) {
+      startDiscountTimer_AllTours(`all-timer-${tour.id}`, endDateISO, tour);
+    }
+  }
 };
+
+const showFilteredAllTours = async () => {
+  const allToursWrapper = document.getElementById("all-tours-wrapper");
+  if (!allToursWrapper) {
+    console.error("allToursWrapper not found (#allTours-wrapper).");
+    return;
+  }
+
+  if (statusFilter === "all") {
+      await showAllTours();
+      return;
+    }
+
+  allToursWrapper.innerHTML = "";
+  for (let i = 0; i < 4; i++) {
+    allToursWrapper.insertAdjacentHTML("beforeend", skeletonHTML);
+  }
+
+  const { data: filteredAllTour, error: err } = await supabase
+    .from("tours")
+    .select("id, name, picture, price, offer, timeOffer, howDay, howNight, score, booked_count, discount_end_date")
+    .eq("continent", statusFilter);
+
+  if (err) {
+    console.error("Error fetching filtered tours:", err);
+    allToursWrapper.innerHTML = `<p class="text-center text-red-500 w-full">خطا در بارگذاری نتایج فیلتر شده.</p>`;
+    return;
+  }
+
+  allToursWrapper.innerHTML = "";
+
+  if (!Array.isArray(filteredAllTour) || filteredAllTour.length === 0) {
+    allToursWrapper.insertAdjacentHTML("beforeend", `<p class="text-center w-full">هیچ نتیجه‌ای مطابق فیلتر پیدا نشد.</p>`);
+    return;
+  }
+
+   
+
+  for (const tour of filteredAllTour) {
+    const originalPrice   = Number(tour.price ?? 0);
+    const offerPercentage = Number(tour.offer ?? 0);
+    const hasOffer        = offerPercentage > 0;
+    const discountedPrice = Math.round(originalPrice - (originalPrice * offerPercentage / 100));
+
+    const cardHTML = `
+      <div data-tour-id-card="${tour.id}" data-original-price="${originalPrice}" class="relative col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 border rounded-3xl border-gray-300 px-3 xl:px-4 py-2 xl:py-3 hover:shadow-lg transition-shadow duration-300 group">
+        <div>
+          <a href="tourDetails.html?id=${tour.id}">
+            <img class="rounded-3xl object-cover group-hover:scale-105 transition-transform duration-500" src="${tour.picture}" alt="${tour.name}">
+          </a>
+
+          <div class="flex justify-between items-center my-2.5">
+            <h3 class="text-xl font-iranSemi">${tour.name}</h3>
+            <div>
+              <span class="flex  gap-x-1">
+                <img class="w-6 h-6" src="/images/icon/icons8-star.gif" alt="">
+                <span class="text-xl text-[#404040] font-iranSemi">${convertScoreToPersian(tour.score)}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-2.5">
+            <span class="text-[#404040] text-opacity-60 font-iranSemi">${toPersianDigits(tour.howDay)} روز و ${toPersianDigits(tour.howNight)} شب</span>
+            <div class="text-[#404040] flex justify-center items-start gap-x-0.5 text-opacity-60 font-iranSemi">
+              <img class="w-5 h-5" src="/images/icon/icons8-user-30.png" alt="">
+              <span class="people-registered text-lg">${formatPriceInPersian(tour.booked_count)}</span>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center my-2.5 ${hasOffer ? `line-details-price` : ``} pb-1 price-block">
+            ${hasOffer
+        ? `
+                  <div class="flex flex-col justify-start">
+                    <div class="flex items-center">
+                      <span class="text-xl font-iranSemi text-black opacity-40 line-through">${formatPriceInPersian(originalPrice)}</span>
+                      <span class="text-black text-opacity-40 pr-1">هر فرد</span>
+                    </div>
+                    <div>
+                      <span class="text-xl font-iranSemi text-[#5264FF]">
+                        ${formatPriceInPersian(discountedPrice)}
+                      </span>
+                      <span class="text-black text-opacity-40">هر فرد</span>
+                    </div>
+                  </div>`
+        : `<div><span class="text-xl font-iranSemi">${formatPriceInPersian(originalPrice)}</span><span class="text-black text-opacity-40">هر فرد</span></div>`
+      }
+
+            <div onclick="handleBasketClick(${tour.id})" class="w-12 xl:w-14 h-12 xl:h-14 bg-[#5264FF] hover:opacity-85 transition-opacity rounded-full flex justify-center items-center cursor-pointer">
+              <svg class="w-8 h-8 text-white"><use href="#plus"></use></svg>
+            </div>
+          </div>
+        </div>
+
+        ${hasOffer
+        ? `
+              <div class="absolute top-[14px] right-5 offer" data-tour-id="${tour.id}">
+                <img class="relative md:[83px] w-16" src="/images/image/Vector.png" alt="">
+                <div class="flex flex-col justify-center items-center text-white bottom-[7px] right-3 md:bottom-[7px] md:right-[11px] absolute">
+                  <span class="font-iranBold text-lg md:text-xl">${toPersianDigits(offerPercentage)}%</span>
+                  <span class="text-sm md:text-base">تخفیف</span>
+                </div>
+              </div>
+
+              <div class="flex justify-center items-center py-4">
+                <div class="flex-grow h-0.5 bg-[#ff8f50] mx-4"></div>
+                <div id="filter-timer-${tour.id}" class="text-[#ff8f50] font-iranBold text-xl leading-tight"></div>
+                <div class="flex-grow h-0.5 bg-[#ff8f50] mx-4"></div>
+              </div>`
+        : ``
+      }
+      </div>
+    `;
+
+    allToursWrapper.insertAdjacentHTML("beforeend", cardHTML);
+
+    let endDateISO = null;
+    if (tour.discount_end_date) {
+      endDateISO = tour.discount_end_date;
+    } else if (tour.timeOffer && Number(tour.timeOffer) > 0) {
+      endDateISO = new Date(Date.now() + Number(tour.timeOffer) * 3600 * 1000).toISOString();
+    }
+
+    if (hasOffer && endDateISO) {
+      // در filtered از id متفاوت برای timer استفاده کردیم
+      const timerId = `filter-timer-${tour.id}`;
+      startDiscountTimer_AllTours(timerId, endDateISO, tour);
+    }
+  }
+};
+
+
 
 const showAndGetDetailsTour = async () => {
   const deatailsWrapper = document.getElementById("deatails-wrapper");
@@ -153,7 +417,7 @@ const showAndGetDetailsTour = async () => {
       return;
     }
 
-  deatailsWrapper.insertAdjacentHTML("beforeend", `
+    deatailsWrapper.insertAdjacentHTML("beforeend", `
         <div class="flex justify-between mt-10">
           <div class="flex items-center child:text-base sm:child:text-xl tracking-tighter text-slate-600">
             <span id="where-region">تور${tour.country === "iran" ? "ایرانی" : "خارجی"}</span>
@@ -241,55 +505,8 @@ const showAndGetDetailsTour = async () => {
                   <h1 class="font-iranSemi text-2xl">برنامه تور(روز به روز)</h1>
                   <img src="/images/icon/icons8-schedule-26.png" alt="">
                 </div>
-                <div>
-                  <div class="flex justify-between items-center line-details-schedule my-4 cursor-pointer rounded-2xl bg-slate-100 px-4 py-3 hover:bg-slate-200 transition-colors duration-300">
-                    <span class="text-lg">روز اول</span>
-                    <svg class="w-7 h-7 text-primary transition-transform duration-300 toggle-icon">
-                      <use href="#chevron-down"></use>
-                    </svg>
-                  </div>
-
-                  <div class="toggle-content overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
-                    <p class="text-zinc-700 py-2">
-                      این متن برنامه روز اول است که با کلیک باز یا بسته می‌شود.
-                    </p>
-                  </div>
-                  <div class="flex justify-between items-center line-details-schedule my-4 cursor-pointer rounded-2xl bg-slate-100 px-4 py-3 hover:bg-slate-200 transition-colors duration-300">
-                    <span class="text-lg">روز دوم</span>
-                    <svg class="w-7 h-7 text-primary transition-transform duration-300 toggle-icon">
-                      <use href="#chevron-down"></use>
-                    </svg>
-                  </div>
-
-                  <div class="toggle-content overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
-                    <p class="text-zinc-700 py-2">
-                      این متن برنامه روز اول است که با کلیک باز یا بسته می‌شود.
-                    </p>
-                  </div>
-                  <div class="flex justify-between items-center line-details-schedule my-4 cursor-pointer rounded-2xl bg-slate-100 px-4 py-3 hover:bg-slate-200 transition-colors duration-300">
-                    <span class="text-lg">روز سوم</span>
-                    <svg class="w-7 h-7 text-primary transition-transform duration-300 toggle-icon">
-                      <use href="#chevron-down"></use>
-                    </svg>
-                  </div>
-
-                  <div class="toggle-content overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
-                    <p class="text-zinc-700 py-2">
-                      این متن برنامه روز اول است که با کلیک باز یا بسته می‌شود.
-                    </p>
-                  </div>
-                  <div class="flex justify-between items-center line-details-schedule my-4 cursor-pointer rounded-2xl bg-slate-100 px-4 py-3 hover:bg-slate-200 transition-colors duration-300">
-                    <span class="text-lg">روز چهارم</span>
-                    <svg class="w-7 h-7 text-primary transition-transform duration-300 toggle-icon">
-                      <use href="#chevron-down"></use>
-                    </svg>
-                  </div>
-
-                  <div class="toggle-content overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
-                    <p class="text-zinc-700 py-2">
-                      این متن برنامه روز اول است که با کلیک باز یا بسته می‌شود.
-                    </p>
-                  </div>
+                <div id = "schedule-wrapper">
+                  
 
                 </div>
               </div>
@@ -381,9 +598,48 @@ const showAndGetDetailsTour = async () => {
         </div>
     `);
 
+    const tourDescriptions = [
+      "در روز اول، پس از رسیدن به مقصد، در هتل مستقر می‌شوید و بعد از استراحت کوتاه، برای یک گشت شهری هیجان‌انگیز آماده می‌شوید.",
+      "روز دوم به گشت و گذار در جاذبه‌های تاریخی و فرهنگی اختصاص دارد. شما از موزه‌ها و بناهای معروف دیدن خواهید کرد.",
+      "روز سوم روز خرید و آشنایی با بازارهای محلی است. فرصت دارید سوغاتی‌های مخصوص مقصد را تهیه کنید.",
+      "در روز چهارم، یک سفر یک روزه به خارج از شهر ترتیب داده شده تا از طبیعت بکر و مناطق دیدنی اطراف لذت ببرید.",
+      "روز پنجم روز ورزش و تفریحات آبی است. می‌توانید از امکانات ساحلی و تفریحات هیجان‌انگیز استفاده کنید.",
+      "در روز ششم، برنامه آزاد دارید. می‌توانید به اختیار خود در شهر بگردید یا در هتل استراحت کنید.",
+      "روز هفتم، وقت خداحافظی است. پس از صرف صبحانه، آماده می‌شوید تا به فرودگاه بروید.",
+      "روز هشتم، پس از رسیدن به خانه، سفر شما به پایان می‌رسد.",
+      "روز نهم به بازدید از مناطق گردشگری پنهان و کمتر شناخته‌شده اختصاص دارد که تجربه‌ای منحصر به فرد را برای شما رقم می‌زند.",
+      "در روز دهم، آخرین خرید‌های خود را انجام داده و برای بازگشت به خانه آماده می‌شوید."
+    ];
+
+    const scheduleWrapper = document.getElementById("schedule-wrapper");
+
+    if (scheduleWrapper) {
+      const totalDays = Number(tour.howDay) + Number(tour.howNight);
+      for (let i = 1; i <= totalDays; i++) {
+        const descriptionIndex = (i - 1) % tourDescriptions.length;
+        const description = tourDescriptions[descriptionIndex];
+
+        scheduleWrapper.insertAdjacentHTML("beforeend", `
+      <div class="flex justify-between items-center line-details-schedule my-4 cursor-pointer rounded-2xl bg-slate-100 px-4 py-3 hover:bg-slate-200 transition-colors duration-300">
+        <span class="text-lg">روز ${formatPriceInPersian(i)}</span>
+        <svg class="w-7 h-7 text-primary transition-transform duration-300 toggle-icon">
+          <use href="#chevron-down"></use>
+        </svg>
+      </div>
+      <div class="toggle-content overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+        <p class="text-zinc-700 py-2">
+          ${description}
+        </p>
+      </div>
+    `);
+      }
+    }
+
+
+
     accordian()
 
-  initializeTourDetails(tour);
+    initializeTourDetails(tour);
 
 
   } catch (error) {
@@ -395,14 +651,14 @@ const showAndGetDetailsTour = async () => {
         </div>
       `;
     }
-};
+  };
 }
 
 const accordian = async () => {
   document.querySelectorAll(".line-details-schedule").forEach(header => {
     header.addEventListener("click", () => {
       const content = header.nextElementSibling
-      
+
       const icon = header.querySelector(".toggle-icon")
 
       content.classList.toggle("active")
@@ -411,88 +667,17 @@ const accordian = async () => {
   })
 }
 
-const addOrReserveTour = async (tourId, shouldBePaid = false) => {
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
-  if (authError || !user) {
-    await showSwal("برای رزرو کردن باید حساب کاربری داشته باشید", "error", "باشه");
-    return;
-  }
-  const userId = user.id;
-
-  const { data: existingOrder, error: findError } = await supabase
-    .from('orders')
-    .select('id, isPaid, quantity')
-    .eq('user_id', userId)
-    .eq('tour_id', tourId)
-    .single();
-
-  if (findError && findError.code !== 'PGRST116') {
-    console.error("خطا در جستجوی سفارش موجود:", findError.message);
-    await showSwal("خطا در بررسی سفارشات!", "error", "باشه");
-    return;
-  }
-
-  if (existingOrder) {
-    if (existingOrder.isPaid) {
-      await showSwal("این تور قبلا رزرو شده است!", "error", "باشه");
-      return;
-    } else {
-      if (shouldBePaid) {
-        const { error: updateError } = await supabase
-          .from('orders')
-          .update({ isPaid: true })
-          .eq('id', existingOrder.id);
-
-        if (updateError) {
-          console.error("خطا در به‌روزرسانی وضعیت پرداخت:", updateError.message);
-          await showSwal("خطا در پرداخت سفارش موجود.", "error", "باشه");
-          return;
-        }
-        await showSwal("سفارش موجود شما با موفقیت پرداخت شد!", "success", "باشه");
-      } else {
-        await showSwal("این تور قبلا به سبد خرید شما اضافه شده است!", "error", "باشه");
-      }
-      return; 
-    }
-  } else {
-    const { error: insertError } = await supabase
-      .from('orders')
-      .insert([
-        {
-          user_id: userId,
-          tour_id: tourId,
-          quantity: 1,
-          isPaid: shouldBePaid
-        }
-      ])
-      .single();
-
-    if (insertError) {
-      console.error("خطا در ایجاد سفارش جدید:", insertError.message);
-      await showSwal("خطا در ثبت سفارش جدید.", "error", "باشه");
-      return;
-    }
-
-    if (shouldBePaid) {
-      await showSwal("تور با موفقیت رزرو و پرداخت شد!", "success", "باشه");
-    } else {
-      await showSwal("تور با موفقیت به سبد خرید شما اضافه شد!", "success", "باشه");
-    }
-  }
-};
-
 const calculateOverallTotalPrice = () => {
-  let currentCalculatedPrice = baseTourPrice;
+  let currentCalculatedPrice = baseTourPrice || 0;
 
-  const adultChildFilter = document.getElementById('filterHowMany'); 
+  const adultChildFilter = document.getElementById('filterHowMany');
   if (adultChildFilter) {
     const selectedValue = Number(adultChildFilter.value);
-    if (selectedValue === 2000000) { 
+    if (selectedValue === 2000000) {
       currentCalculatedPrice += selectedValue;
     } else if (selectedValue === 3000000) {
-      currentCalculatedPrice -= selectedValue
+      currentCalculatedPrice -= selectedValue;
     }
-
   }
 
   const checkboxes = document.querySelectorAll('input[type="checkbox"][data-price-checkbox]');
@@ -506,7 +691,260 @@ const calculateOverallTotalPrice = () => {
   if (totalPriceElement) {
     totalPriceElement.textContent = formatPriceInPersian(currentCalculatedPrice);
   }
+
+  return currentCalculatedPrice;
 };
+
+function faToEnDigits(str = "") {
+  return str.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+}
+
+function readTotalPriceFromUI() {
+  const el = document.getElementById("total-price");
+  if (!el) return null;
+
+  const raw = (el.textContent || el.innerText || "").trim();
+  const latin = faToEnDigits(raw);
+  const digitsOnly = latin.replace(/[^\d]/g, ""); // حذف ویرگول/واحد
+  const n = parseInt(digitsOnly, 10);
+  return Number.isFinite(n) ? n : null;
+}
+
+const addOrReserveTour = async (tourId, shouldBePaid = false) => {
+  try {
+    const totalPrice = typeof readTotalPriceFromUI === 'function' ? readTotalPriceFromUI() : null;
+    if (totalPrice == null) {
+      await showSwal("قیمت نهایی پیدا نشد. لطفاً دوباره تلاش کنید.", "error", "باشه");
+      return;
+    }
+
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) {
+      await showSwal("برای رزرو باید وارد حساب شوید.", "error", "باشه");
+      return;
+    }
+    const userId = user.id;
+    console.debug("[addOrReserveTour] start", { userId, tourId, shouldBePaid, totalPrice });
+
+    const { data: existingOrder, error: findError } = await supabase
+      .from('orders')
+      .select('id,isPaid,quantity,created_at,user_id')
+      .eq('user_id', userId)
+      .eq('tour_id', tourId)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (findError && findError.code !== 'PGRST116') {
+      console.error("[addOrReserveTour] findError:", findError);
+      await showSwal("خطا در بررسی سفارشات!", "error", "باشه");
+      return;
+    }
+    console.debug("[addOrReserveTour] existingOrder:", existingOrder);
+
+    if (existingOrder) {
+      if (existingOrder.isPaid) {
+        await showSwal("این تور قبلاً رزرو و پرداخت شده است!", "error", "باشه");
+        return;
+      }
+
+      if (shouldBePaid) {
+        const { data: updatedData, error: upErr } = await supabase
+          .from('orders')
+          .update({ isPaid: true, total_price: totalPrice })
+          .eq('id', existingOrder.id)
+          .select();
+
+        console.debug("[addOrReserveTour] update response:", { updatedData, upErr });
+
+        if (upErr) {
+          console.error("[addOrReserveTour] update-pay error (supabase):", upErr);
+          await showSwal("خطا در پرداخت سفارش موجود.", "error", "باشه");
+          return;
+        }
+
+        const affected = Array.isArray(updatedData) ? updatedData.length : (updatedData ? 1 : 0);
+        if (!affected) {
+          console.warn("[addOrReserveTour] update affected 0 rows. Trying to re-fetch order to confirm...");
+
+          const { data: reFetched, error: reErr } = await supabase
+            .from('orders')
+            .select('id,isPaid,total_price')
+            .eq('id', existingOrder.id)
+            .maybeSingle();
+
+          console.debug("[addOrReserveTour] reFetched:", { reFetched, reErr });
+
+          if (reErr) {
+            console.error("[addOrReserveTour] re-fetch error:", reErr);
+            await showSwal("پرداخت انجام نشد (خطای سرور).", "error", "باشه");
+            return;
+          }
+
+          if (!reFetched || !reFetched.isPaid) {
+            console.warn("[addOrReserveTour] update did not apply. existingOrder:", existingOrder, "reFetched:", reFetched);
+            await showSwal("آپدیت روی سرور انجام نشد (مجوز یا خطا). لطفاً لاگ کنسول را بررسی کنید.", "error", "باشه");
+            return;
+          }
+        }
+
+        const incOk = await incrementBookedCount(tourId);
+        if (!incOk) console.warn("[addOrReserveTour] incrementBookedCount failed for", tourId);
+
+        if (typeof getAllOrders === 'function') await getAllOrders();
+
+        await showSwal("سفارش شما با موفقیت پرداخت شد!", "success", "باشه");
+      } else {
+        const { data: updatedData, error: upErr } = await supabase
+          .from('orders')
+          .update({ total_price: totalPrice })
+          .eq('id', existingOrder.id)
+          .select();
+
+        console.debug("[addOrReserveTour] update-cart response:", { updatedData, upErr });
+
+        if (upErr) {
+          console.error("[addOrReserveTour] update-cart error:", upErr);
+          await showSwal("خطا در به‌روزرسانی قیمت سبد.", "error", "باشه");
+          return;
+        }
+
+        const affected = Array.isArray(updatedData) ? updatedData.length : (updatedData ? 1 : 0);
+        if (!affected) {
+          console.warn("[addOrReserveTour] update-cart affected 0 rows.");
+          await showSwal("به‌روزرسانی سبد روی سرور انجام نشد.", "error", "باشه");
+          return;
+        }
+
+        if (typeof getAllOrders === 'function') await getAllOrders();
+        await showSwal("قیمت سبد با انتخاب‌های جدید به‌روزرسانی شد.", "success", "باشه");
+      }
+      return;
+    }
+    const { data: newOrder, error: insertError } = await supabase
+      .from('orders')
+      .insert([{
+        user_id: userId,
+        tour_id: tourId,
+        quantity: 1,
+        isPaid: shouldBePaid,
+        total_price: totalPrice
+      }])
+      .select();
+
+    console.debug("[addOrReserveTour] insert result:", { newOrder, insertError });
+
+    if (insertError) {
+      console.error("[addOrReserveTour] insertError:", insertError);
+      console.warn("[addOrReserveTour] trying fallback insert without total_price...");
+      const { data: retryOrder, error: retryErr } = await supabase
+        .from('orders')
+        .insert([{
+          user_id: userId,
+          tour_id: tourId,
+          quantity: 1,
+          isPaid: shouldBePaid
+        }])
+        .select();
+
+      console.debug("[addOrReserveTour] fallback insert result:", { retryOrder, retryErr });
+
+      if (retryErr || !retryOrder || (Array.isArray(retryOrder) && retryOrder.length === 0)) {
+        console.error("[addOrReserveTour] fallback insert failed:", retryErr);
+        await showSwal("خطا در ثبت سفارش جدید.", "error", "باشه");
+        return;
+      }
+
+      if (shouldBePaid) {
+        await incrementBookedCount(tourId);
+        if (typeof getAllOrders === 'function') await getAllOrders();
+        await showSwal("تور با موفقیت رزرو و پرداخت شد!", "success", "باشه");
+      } else {
+        if (typeof getAllOrders === 'function') await getAllOrders();
+        await showSwal("تور به سبد خرید شما اضافه شد!", "success", "باشه");
+      }
+      return;
+    }
+
+    const affectedInsert = Array.isArray(newOrder) ? newOrder.length : (newOrder ? 1 : 0);
+    if (!affectedInsert) {
+      console.warn("[addOrReserveTour] insert returned no rows despite no error. Re-fetching...");
+      const { data: maybeOrder, error: maybeErr } = await supabase
+        .from('orders')
+        .select('id,isPaid,total_price')
+        .eq('user_id', userId)
+        .eq('tour_id', tourId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      console.debug("[addOrReserveTour] maybeOrder after insert:", { maybeOrder, maybeErr });
+
+      if (maybeErr) {
+        console.error("[addOrReserveTour] re-fetch after insert error:", maybeErr);
+        await showSwal("خطا در ثبت سفارش جدید.", "error", "باشه");
+        return;
+      }
+
+      if (!maybeOrder) {
+        await showSwal("خطا در ثبت سفارش جدید (ردیف ایجاد نشد).", "error", "باشه");
+        return;
+      }
+
+      if (shouldBePaid) {
+        await incrementBookedCount(tourId);
+        if (typeof getAllOrders === 'function') await getAllOrders();
+        await showSwal("تور با موفقیت رزرو و پرداخت شد!", "success", "باشه");
+      } else {
+        if (typeof getAllOrders === 'function') await getAllOrders();
+        await showSwal("تور به سبد خرید شما اضافه شد!", "success", "باشه");
+      }
+      return;
+    }
+
+    if (shouldBePaid) {
+      await incrementBookedCount(tourId);
+      if (typeof getAllOrders === 'function') await getAllOrders();
+      await showSwal("تور با موفقیت رزرو و پرداخت شد!", "success", "باشه");
+    } else {
+      if (typeof getAllOrders === 'function') await getAllOrders();
+      await showSwal("تور به سبد خرید شما اضافه شد!", "success", "باشه");
+    }
+  } catch (e) {
+    console.error("[addOrReserveTour] unexpected:", e);
+    await showSwal("خطای ناشناخته. دوباره تلاش کنید.", "error", "باشه");
+  }
+};
+
+
+async function incrementBookedCount(tourId) {
+  // 1) گرفتن مقدار فعلی
+  const { data: tour, error: selErr } = await supabase
+    .from('tours')
+    .select('booked_count')
+    .eq('id', tourId)
+    .single();
+
+  if (selErr) {
+    console.error('select booked_count error =>', selErr);
+    return false;
+  }
+
+  const current = tour?.booked_count ?? 0;
+
+  // 2) آپدیت +1 با فیلتر id
+  const { error: updErr } = await supabase
+    .from('tours')
+    .update({ booked_count: current + 1 })
+    .eq('id', tourId);
+
+  if (updErr) {
+    console.error('update booked_count error =>', updErr);
+    return false;
+  }
+
+  return true;
+}
 
 
 const allTursFilter = async () => {
@@ -526,72 +964,6 @@ const allTursFilter = async () => {
       showFilteredAllTours()
     })
   })
-}
-
-const showFilteredAllTours = async () => {
-
-  for (let i = 0; i < 4; i++) {
-    allToursWrapper.insertAdjacentHTML("beforeend", skeletonHTML);
-  }
-
-
-
-  const { data: filteredAllTour, error: err } = await supabase.from("tours").select("*").eq("continent", statusFilter)
-  allToursWrapper.textContent = ''
-  filteredAllTour.forEach(tour => {
-
-    allToursWrapper.insertAdjacentHTML("beforeend", `
-                  <div
-                      class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 border rounded-3xl border-gray-300 px-3 xl:px-4 py-2 xl:py-3">
-                      <div>
-                          <a href="tourDetails.html?id=${tour.id}" class="">
-                              <img class="rounded-3xl" src="${tour.picture}" alt="${tour.name}">
-                          </a>
-                          <div class="flex justify-between items-center my-2.5">
-                              <h3 class="text-xl font-iranSemi">${tour.name}</h3>
-                              <div>
-                                  <span class="flex items-center gap-x-1">
-                                      <img class="w-6 h-6" src="/images/icon/icons8-star-48.png" alt="">
-                                      <span class="text-xl text-[#404040] font-iranSemi">${convertScoreToPersian(tour.score)}</span>
-                                  </span>
-                              </div>
-                          </div>
-                          <span class="text-[#404040] text-opacity-60 font-iranSemi">${toPersianDigits(tour.howDay)} روز و ${toPersianDigits(tour.howNight)} شب</span>
-                          <div class="flex justify-between items-center my-2.5">
-                               ${Number(tour.offer) > 0 ? `
-                              <div class="flex flex-col justify-start">
-                                  <div class="flex items-center">
-                                      <span class="text-xl font-iranSemi text-black opacity-40 line-through">${formatPriceInPersian(tour.price)}</span>
-                                      <span class="text-black text-opacity-40 pr-1">هر فرد</span>
-                                  </div>
-                                  <div>
-                                      <span class="text-xl font-iranSemi text-[#5264FF]">${formatPriceInPersian(tour.price - (tour.price * Number(tour.offer) / 100))}</span>
-                                      <span class="text-black text-opacity-40">هر فرد</span>
-                                  </div>
-                              </div>
-                          ` : `
-                              <div>
-                                  <span class="text-xl font-iranSemi">${formatPriceInPersian(tour.price)}</span>
-                                  <span class="text-black text-opacity-40">هر فرد</span>
-                              </div>
-                          `}
-                              <div onclick = "handleBasketClick(${tour.id})"
-                                class="w-12 xl:w-14 h-12 xl:h-14 bg-[#5264FF] hover:opacity-85 transition-opacity rounded-full flex justify-center items-center cursor-pointer">
-                                <svg class="w-8 h-8 text-white">
-                                    <use href="#plus"></use>
-                                </svg>
-                            </div>
-                          </div>
-                      </div>
-                      
-                  </div>
-              `);
-  });
-
-  if (!allToursWrapper.textContent) {
-    showAllTours()
-  }
-
 }
 
 const handleBasketClick = async (tourId) => {

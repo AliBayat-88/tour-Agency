@@ -4,13 +4,12 @@ import { managePasswordInputes } from "./funcs/register.js";
 
 window.addEventListener("DOMContentLoaded", () => {
    const loginBtn = document.getElementById("login-btn")
-    // المان‌ها را فقط یک بار در اینجا پیدا می‌کنیم
     const emailInput = document.getElementById("email")
     const passwordInput = document.getElementById("password") 
     
     if (!loginBtn || !emailInput || !passwordInput) {
         console.error("Required login elements not found! Check your HTML IDs.");
-        return; // اگر المان‌ها پیدا نشدند، از تابع خارج شوید
+        return; 
     }
 
     loginBtn.addEventListener("click", e => {

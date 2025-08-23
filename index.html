@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>صفحه اصلی</title>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
@@ -117,8 +121,6 @@
                         </div>
                         <ul
                             class="flex items-center justify-center gap-x-2.5 lg:gap-x-4 md:text-base child:text-lg xl:child:text-xl mr-2.5 lg:mr-4 transition-colors">
-                            <li class="hover:text-[#4E30FF]"><a href="#">هتل</a>
-                            </li>
                             <li class="relative group">
                                 <div class="flex items-center">
                                     <a href="#" class="hover:text-[#4E30FF]">تور خارجی</a>
@@ -128,7 +130,7 @@
                                     </svg>
                                 </div>
 
-                                <ul  class="sub-menu-wrappers-foreign absolute child:text-xl border-2 border-gray-600  flex flex-col child:mx-auto top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible child:inline-block md:w-32 lg:w-40 space-y-3 p-4 bg-white dark:bg-zinc-700  transition-all text-zinc-700 text-base dark:text-white  tracking-normal rounded-2xl 
+                                <ul class="sub-menu-wrappers-foreign absolute child:text-xl border-2 border-gray-600  flex flex-col child:mx-auto top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible child:inline-block md:w-32 lg:w-40 space-y-3 p-4 bg-white dark:bg-zinc-700  transition-all text-zinc-700 text-base dark:text-white  tracking-normal rounded-2xl 
                                 left-1/2 transform -translate-x-1/2">
 
                                 </ul>
@@ -147,10 +149,6 @@
                             </li>
                         </ul>
                         </li>
-                        <li><a href="#" class="hover:text-[#4E30FF] transition-colors">سفرنامه</a>
-                        </li>
-                        <li><a href="#" class="hover:text-[#4E30FF] transition-colors">بیمه مسافرتی</a>
-                        </li>
                         </ul>
                         <div class="flex items-center relative mr-3 xl:mr-6">
                             <svg id="search-btn"
@@ -158,7 +156,7 @@
                                 <use href="#searchBox"></use>
                             </svg>
                             <input id="desktop-input" type="text" placeholder="جستجو ..."
-                                class="search p-1.5 lg:pr-8 border border-gray-400 rounded-2xl md:w-32 lg:w-52 xl:w-60 transition-all duration-300 ease-in-out placeholder:text-black text-base focus:ring-2 focus:ring-[#5264FF] focus:border-[#5264FF] focus:outline-none" />
+                                class="search p-1.5 lg:pr-8 border border-gray-400 rounded-2xl md:w-40 lg:w-60 xl:w-72 transition-all duration-300 ease-in-out placeholder:text-black text-base focus:ring-2 focus:ring-[#5264FF] focus:border-[#5264FF] focus:outline-none" />
 
                         </div>
                     </div>
@@ -171,7 +169,7 @@
                             <span id="orders"
                                 class="flex items-center justify-center rounded-full w-4 h-4 text-xs -top-1 right-0 bg-gray-300 absolute">0</span>
                         </a>
-                        <a  href="login.html"
+                        <a href="login.html"
                             class="user-btn flex cursor-pointer items-center justify-center gap-x-1 rounded-3xl border lg:py-2 lg:px-4 xl:px-6 border-gray-800 transition-colors hover:bg-gray-600 child:hover:text-white">
                             <svg class="md:w-8 md:h-8 m-1.5 lg:m-0 xl:w-6 xl:h-6 text-black">
                                 <use href="#user"></use>
@@ -203,9 +201,8 @@
             </div>
         </div>
 
-        <ul class="flex flex-col items-center justify-center space-y-6 child:text-xl">
-            <li class="pt-4"><a href="#">هتل</a>
-            </li>
+        <ul class="flex flex-col items-center justify-center child:mt-6 child:text-xl">
+           
             <li class="relative">
                 <button class="menu-open transition-all flex items-center justify-center w-full">
                     تور خارجی
@@ -215,7 +212,7 @@
                 </button>
                 <ul
                     class="sub-menu-wrappers-foreign submenu hidden mt-2 border borser-[1px] border-gray-600 space-y-2 bg-white text-black  rounded-xl p-3 gap-y-1.5 w-40 shadow-md md:absolute md:top-full md:left-1/2 md:-translate-x-1/2 md:opacity-0 md:invisible  md:group-hover:opacity-100 md:group-hover:visible md:flex child:text-xl">
-                    
+
                 </ul>
             </li>
             <li class="relative">
@@ -227,21 +224,17 @@
                 </button>
                 <ul
                     class="sub-menu-wrapper submenu hidden mt-2 border border-gray-600 space-y-2 bg-white text-black  rounded-xl p-3 gap-y-1.5 w-40 shadow-md md:absolute md:top-full md:left-1/2 md:-translate-x-1/2 md:opacity-0 md:invisible  md:group-hover:opacity-100 md:group-hover:visible md:flex child:text-xl  transition-all duration-300 ease-in-out">
-                    
+
                 </ul>
             </li>
 
-            <li><a href="#">سفرنامه</a>
-            </li>
-            <li><a href="#">بیمه مسافرتی</a>
-            </li>
         </ul>
         <div class="flex items-center justify-center my-8 relative">
             <input class="search p-2 pr-3 border border-gray-400 rounded-2xl w-48   font-hiraRegular  transition-all duration-300 ease-in-out 
   placeholder:text-black text-base focus:ring-2 focus:ring-[#5264FF] focus:border-[#5264FF] focus:outline-none"
                 type="text" placeholder="جستجو...">
         </div>
-        <a  href="panelUser/orders.html"
+        <a href="panelUser/orders.html"
             class="baskett inline-flex w-full items-center justify-center gap-x-2 mb-6 rounded-3xl border py-2 px-4 border-gray-800 transition-colors hover:bg-violet-700 child:hover:text-white">
             <svg class="w-6 h-6">
                 <use href="#basket"></use>
@@ -253,7 +246,7 @@
             <svg class="w-6 h-6 text-black ">
                 <use href="#user"></use>
             </svg>
-            <span  class="user-panel font-iranBold text-xl">ثبت نام/ورود</span>
+            <span class="user-panel font-iranBold text-xl">ثبت نام/ورود</span>
         </a>
     </div>
 
@@ -267,10 +260,10 @@
             <img src="/images/icon/mainIcon.svg" alt="">
             <h3 class="font-hiraRegular text-2xl pr-2">سفر کن</h3>
         </div>
-        
+
     </div>
 
-    
+
     <!-- finish nav menu mobile -->
 
     <!-- start main -->
@@ -292,7 +285,7 @@
                     <!-- تیتر و تصویر کوچیک -->
                     <div>
                         <h1
-                            class="tracking-tighter mt-6 w-[330px] md:w-[315px] lg:w-[473px] lg:leading-[92px] font-iranBold text-4xl md:text-5xl lg:text-7xl">
+                            class="animate__animated animate__fadeInRight tracking-tighter mt-6 w-[330px] md:w-[315px] lg:w-[473px] lg:leading-[92px] font-iranBold text-4xl md:text-5xl lg:text-7xl">
                             دنیا را کشف کنید، زندگی را <span class="text-[#5264FF]">تجربه</span> کنید
                         </h1>
                         <img src="/images/icon/travelling 1.svg" class="mt-3 w-11  md:mt-6" alt="">
@@ -305,28 +298,28 @@
                     <!-- آیکون‌ها -->
                     <div class="flex flex-wrap gap-x-3 md:gap-x-4 w-full mt-8">
                         <!-- تکرار آیکون‌ها -->
-                        <div class="flex flex-col items-center">
+                        <div class="flex flex-col items-center animate__animated animate__fadeInRight">
                             <div class="flex justify-center w-20 h-20 border border-gray-700 rounded-full">
                                 <img class="w-9 m-4" src="/images/icon/tent.png" alt="">
                             </div>
                             <span>جنگل</span>
                         </div>
 
-                        <div class="flex flex-col items-center">
+                        <div class="flex flex-col items-center animate__animated animate__fadeInRight">
                             <div class="flex justify-center w-20 h-20 border border-gray-700 rounded-full">
                                 <img class="w-9 m-4" src="/images/icon/mountain scape - emoji_u1f3de.svg" alt="">
                             </div>
                             <span>کوه</span>
                         </div>
 
-                        <div class="flex flex-col items-center">
+                        <div class="flex flex-col items-center animate__animated animate__fadeInRight">
                             <div class="flex justify-center w-20 h-20 border border-gray-700 rounded-full">
                                 <img class="w-9 m-4" src="/images/icon/night cityscape - emoji_u1f303.svg" alt="">
                             </div>
                             <span>شهر</span>
                         </div>
 
-                        <div class="flex flex-col items-center">
+                        <div class="flex flex-col items-center animate__animated animate__fadeInRight">
                             <div class="flex justify-center w-20 h-20 border border-gray-700 rounded-full">
                                 <img class="w-9 m-4" src="/images/icon/beach umbrella - emoji_u1f3d6.svg" alt="">
                             </div>
@@ -337,7 +330,7 @@
 
                 <!-- picture --> <!-- desktop -->
                 <div class="hidden md:flex col-span-6 justify-end z-0">
-                    <img class="w-full max-w-[636px] md:h-[550px] lg:h-[808px]"
+                    <img class="w-full max-w-[636px] md:h-[550px]  lg:h-[808px]"
                         src="/images/image/hero imageDesktop.jpg" alt="">
                 </div>
 
@@ -345,68 +338,56 @@
 
 
                 <div
-                    class="md:absolute w-[90%] flex sm:w-[60%] md:block border border-gray-700 md:w-[720px] rounded-2xl px-4 py-3.5 md:-bottom-28 lg:bottom-11 md:left-1/2 md:-translate-x-1/2 z-30 bg-white">
-                    <div class="flex flex-col w-full md:flex-row gap-y-8 md:gap-y-0 justify-between">
+                    class="md:absolute w-[90%] flex flex-wrap sm:w-full md:block border border-gray-700 md:max-w-fit rounded-2xl px-3 py-7 lg:py-3.5 md:-bottom-28 lg:bottom-11 md:left-1/2 md:-translate-x-1/2 z-30 bg-white">
+                    <div class="flex flex-col w-full gap-x-1.5 md:flex-row gap-y-8 md:gap-y-0 justify-between">
                         <div class="flex items-center gap-x-1 ml-2">
                             <svg class="w-6 h-6">
                                 <use href="#map"></use>
                             </svg>
-                            <a href="#" class="relative flex justify-center items-center text-lg ">
-                                مقصد خود را انتخاب نمایید
-                                <svg class="w-6 h-6 text-zinc-700 ">
+                            <span data-target="destination-menu"
+                                class="destination filter-btn hover:text-gray-600 cursor-pointer group relative flex items-center gap-1 text-lg">
+                                <span class="filter-text truncate">مقصد خود را انتخاب نمایید</span>
+                                <svg class="w-6 h-6 transition-all chevrown-right shrink-0">
                                     <use href="#chevron-down"></use>
                                 </svg>
-                                <ul
-                                    class="absolute child:text-xl border-2 border-gray-600  flex flex-col child:mx-auto top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible child:inline-block md:w-32  w-40 space-y-3 p-4 bg-white dark:bg-zinc-700  transition-all text-zinc-700 text-base dark:text-white  tracking-normal rounded-2xl left-1/2 transform -translate-x-1/2">
-                                    <li><a href="#">آسیا</a></li>
-                                    <li><a href="#">اروبا</a></li>
+                                <ul id="destination-menu"
+                                    class="destination-menu z-20  filter-menu invisible opacity-0 border border-primary bg-white rounded-3xl w-40 top-full left-0 absolute py-4 gap-y-2.5 child:text-lg flex flex-col justify-center items-center child:flex child:items-center child:justify-center child:font-iranBold">
                                 </ul>
-                            </a>
+                            </span>
                         </div>
+
                         <div class="flex items-center gap-x-1 ml-2">
                             <svg class="w-6 h-6 text-zinc-700 ">
                                 <use href="#date"></use>
                             </svg>
-                            <a href="#" class="relative flex justify-center items-center  text-lg ">
-                                مدت زمان
-                                <svg class="w-6 h-6  text-zinc-700 ">
+                            <span data-target="timeStay-menu"
+                                class="time-stay filter-btn hover:text-gray-600 cursor-pointer relative flex items-center gap-1 text-lg">
+                                <span class="filter-text truncate">مدت زمان را انتخاب کنید</span>
+                                <svg class="w-6 h-6 transition-all chevrown-right shrink-0">
                                     <use href="#chevron-down"></use>
                                 </svg>
-                                <ul
-                                    class="absolute child:text-xl border-2 border-gray-600  flex flex-col child:mx-auto top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible child:inline-block md:w-32  w-40 space-y-3 p-4 bg-white dark:bg-zinc-700  transition-all text-zinc-700 text-base dark:text-white  tracking-normal rounded-2xl left-1/2 transform -translate-x-1/2">
-                                    <li><a href="#">۳ روز</a></li>
-                                    <li><a href="#">۵ روز</a></li>
+                                <ul id="timeStay-menu"
+                                    class="timeStay-menu z-20  filter-menu invisible opacity-0 border border-primary bg-white rounded-3xl w-52 top-full left-1/2 -translate-x-1/2 absolute py-4 gap-y-2.5 child:text-lg flex flex-col justify-center items-center child:flex child:items-center child:justify-center child:font-iranBold">
                                 </ul>
-                            </a>
-                        </div>
-                        <div class="flex items-center gap-x-1 ml-2">
-                            <svg class="w-6 h-6 text-zinc-700 ">
-                                <use href="#user"></use>
-                            </svg>
-                            <a href="#" class="relative flex justify-center items-center text-lg ">
-                                تعداد افراد
-                                <svg class="w-6 h-6  text-zinc-700 ">
-                                    <use href="#chevron-down"></use>
-                                </svg>
-                                <ul
-                                    class="absolute child:text-xl border-2 border-gray-600  flex flex-col child:mx-auto top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible child:inline-block md:w-32  w-40 space-y-3 p-4 bg-white dark:bg-zinc-700  transition-all text-zinc-700 text-base dark:text-white  tracking-normal rounded-2xl left-1/2 transform -translate-x-1/2">
-                                    <li><a href="#">۳</a></li>
-                                    <li><a href="#">۵</a></li>
-                                </ul>
-                            </a>
+                            </span>
                         </div>
 
-                        <div>
-                            <a class="md:px-20 py-4 w-full md:w-0 inline-flex justify-center bg-[#5264FF] font-hiraRegular rounded-[30px] text-white text-xl "
+                        <div class="lg:block hidden hover:opacity-70 transition-opacity ">
+                            <a class="search-btnn md:px-20 py-4 w-full md:w-0 inline-flex justify-center bg-[#5264FF] font-hiraRegular rounded-[30px] text-white text-xl "
                                 href="#">
                                 جستجو
                             </a>
                         </div>
-
+                    </div>
+                    <div class="pt-8 lg:hidden w-full  hover:opacity-70 transition-opacity ">
+                        <a class=" search-btnn py-4 w-full inline-flex justify-center bg-[#5264FF] font-hiraRegular rounded-[30px] text-white text-xl "
+                            href="#">
+                            جستجو
+                        </a>
                     </div>
                 </div>
             </div>
-            <section class="popular-tours">
+            <section class="popular-tours mb-44">
                 <div class="flex justify-between items-end mt-28 mb-16 relative">
                     <div class="flex items-end gap-x-2 mt-8">
                         <h2 class="text-xl md:text-3xl font-hiraBold">محبوب ترین مکان ها</h2>
@@ -421,15 +402,6 @@
                 <div id="pupular-wrapper" class="grid grid-cols-12 gap-y-3 gap-x-3 xl:gap-y-20 justify-items-center">
 
                 </div>
-                <a href="#" class="flex">
-                    <div
-                        class="bg-[#D3D3D3] mx-auto mt-10 w-12 h-12 rounded-full inline-flex justify-center items-center">
-                        <svg class="w-6 h-6 text-white ">
-                            <use href="#chevron-down"></use>
-                        </svg>
-                    </div>
-
-                </a>
             </section>
             <section class="why-travel md:bg-why-travel-background bg-no-repeat bg-cover mt-24 h-[600px]">
                 <div class="container">
@@ -442,41 +414,38 @@
                     <div
                         class="w-full lg:h-[725px] xl:h-[420px] border bg-[#5264FF] rounded-[80px] flex justify-center lg:justify-between px-1.5 py-6 md:p-10 flex-wrap gap-y-4">
                         <div
-                            class="w-[280px] sm:w-[380px] h-[260px] sm:h-[320px] rounded-3xl relative flex flex-col bg-back-consept-background bg-cover bg-no-repeat">
+                            class="w-[280px] animate__animated animate__rotateInUpLeft sm:w-[380px] h-[260px] sm:h-[320px] rounded-3xl relative flex flex-col bg-back-consept-background bg-cover bg-no-repeat">
                             <div
-                                class="bg-[#3E72F973] bg-opacity-45 w-16 h-16 rounded-full flex justify-center items-center z-40 absolute top-[31px] sm:top-[56px] right-[101px] sm:right-[156px]">
+                                class="bg-[#3E72F973] bg-opacity-45 w-16 h-16 rounded-full flex justify-center items-center z-40 absolute top-3 sm:top-[25px] right-[101px] sm:right-[156px]">
                                 <img class="w-8 rounded-3xl" src="/images/icon/clock 430 -emoji_u1f55f.png" alt="">
                             </div>
-                            <div class="flex flex-col items-center pt-20 sm:pt-32 text-white">
-                                <h3 class="font-iranSemi text-xl md:text-2xl py-6">پشتیبانی شبانه روز</h3>
-                                <p class="w-[240px] text-lg text-justify">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم
-                                    از صنعت چاپ و با استفاده از طراحان گرافیک است. </p>
+                            <div class="flex flex-col items-center pt-16 sm:pt-24 text-white">
+                                <h3 class="font-iranSemi text-xl md:text-2xl py-4">پشتیبانی شبانه روز</h3>
+                                <p class="max-w-[240px] md:text-lg text-justify">پشتیبانی ۲۴ ساعته ما در هفت روز هفته آماده پاسخگویی به سؤالات و حل مشکلات شماست. ما در تمام مراحل سفر، از زمان رزرو تا بازگشت، در کنار شما هستیم. </p>
                             </div>
 
                         </div>
                         <div
-                            class="w-[280px] sm:w-[380px] h-[260px] sm:h-[320px] rounded-3xl relative flex flex-col bg-back-consept-background bg-cover bg-no-repeat">
+                            class="w-[280px] animate__animated animate__rotateInUpLeft sm:w-[380px] h-[260px] sm:h-[320px] rounded-3xl relative flex flex-col bg-back-consept-background bg-cover bg-no-repeat">
                             <div
-                                class="bg-[#3E72F973] bg-opacity-45 w-16 h-16 rounded-full flex justify-center items-center z-40 absolute top-[31px] sm:top-[56px] right-[101px] sm:right-[156px]">
-                                <img class="w-8 rounded-3xl" src="/images/icon/clock 430 -emoji_u1f55f.png" alt="">
+                                class="bg-[#3E72F973] bg-opacity-45 w-16 h-16 rounded-full flex justify-center items-center z-40 absolute top-3 sm:top-[25px] right-[101px] sm:right-[156px]">
+                                <img class="w-8 rounded-3xl" src="/images/icon/dollar sign - emoji_u1f4b2.png" alt="">
                             </div>
-                            <div class="flex flex-col items-center pt-20 sm:pt-32 text-white">
-                                <h3 class="font-iranSemi text-xl md:text-2xl py-6">پشتیبانی شبانه روز</h3>
-                                <p class="w-[240px] text-lg text-justify">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم
-                                    از صنعت چاپ و با استفاده از طراحان گرافیک است. </p>
+                            <div class="flex flex-col items-center pt-16 sm:pt-24 text-white">
+                                <h3 class="font-iranSemi text-xl md:text-2xl py-4">ضمانت بهترین قیمت</h3>
+                                <p class="w-[240px] md:text-lg text-justify">ما در تلاشیم تا با ارائه بهترین قیمت‌ها، تجربه رزروی بی‌نقص را برای شما فراهم کنیم. </p>
                             </div>
 
                         </div>
                         <div
-                            class="w-[280px] sm:w-[380px] h-[260px] sm:h-[320px] rounded-3xl relative flex flex-col bg-back-consept-background bg-cover bg-no-repeat">
+                            class="w-[280px] animate__animated animate__rotateInUpLeft sm:w-[380px] h-[260px] sm:h-[320px] rounded-3xl relative flex flex-col bg-back-consept-background bg-cover bg-no-repeat">
                             <div
-                                class="bg-[#3E72F973] bg-opacity-45 w-16 h-16 rounded-full flex justify-center items-center z-40 absolute top-[31px] sm:top-[56px] right-[101px] sm:right-[156px]">
-                                <img class="w-8 rounded-3xl" src="/images/icon/clock 430 -emoji_u1f55f.png" alt="">
+                                class="bg-[#3E72F973] bg-opacity-45 w-16 h-16 rounded-full flex justify-center items-center z-40 absolute top-3 sm:top-[25px] right-[101px] sm:right-[156px]">
+                                <img class="w-8 rounded-3xl" src="/images/icon/single propeller plane - emoji_u1f6e9.png" alt="">
                             </div>
-                            <div class="flex flex-col items-center pt-20 sm:pt-32 text-white">
-                                <h3 class="font-iranSemi text-xl md:text-2xl py-6">پشتیبانی شبانه روز</h3>
-                                <p class="w-[240px] text-lg text-justify">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم
-                                    از صنعت چاپ و با استفاده از طراحان گرافیک است. </p>
+                            <div class="flex flex-col items-center pt-16 sm:pt-24 text-white">
+                                <h3 class="font-iranSemi text-xl md:text-2xl py-4">رزرو آنلاین</h3>
+                                <p class="w-[240px] md:text-lg text-justify"> شما می‌توانید هر زمان و هر مکان، تنها با چند کلیک، تور مورد نظر خود را رزرو کنید</p>
                             </div>
 
                         </div>
@@ -506,15 +475,6 @@
                         class="grid grid-cols-12 gap-y-3 gap-x-3 xl:gap-y-20 justify-items-center">
 
                     </div>
-                    <a href="#" class="flex">
-                        <div
-                            class="bg-[#D3D3D3] mx-auto mt-10 w-12 h-12 rounded-full inline-flex justify-center items-center">
-                            <svg class="w-6 h-6 text-white ">
-                                <use href="#chevron-down"></use>
-                            </svg>
-                        </div>
-
-                    </a>
                 </div>
             </section>
             <section class="dowload-part my-48 relative">
@@ -541,56 +501,58 @@
                     <a id="show-all-comments"
                         class="cursor-pointer w-full mt-4 mb-16 py-4 inline-flex justify-center bg-[#5264FF] rounded-[32px] text-xl font-hiraBold text-white">دیدن
                         همه</a>
-                    <div >
-                        <div id = 'comment-section'
-                        class="comment-form-wrapper  py-8 px-6 sm:px-8 lg:px-10 bg-gray-100 rounded-[32px] shadow-lg">
-                        <h3 class="font-hiraBold text-2xl sm:text-3xl text-primary mb-8 text-center sm:text-right">ثبت
-                            نظر جدید</h3>
-                        <div  class="space-y-6">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div >
-                                    <label for="comment-name" class="block text-gray-700 text-lg font-iranSemi mb-2">نام
-                                        کاربری شما:</label>
-                                    <input type="text" id="comment-user-name" name="userName"
-                                        class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-lg transition-all duration-300"
-                                        placeholder="نام کاربری خود را وارد کنید..." required>
+                    <div>
+                        <div id='comment-section'
+                            class="comment-form-wrapper  py-8 px-6 sm:px-8 lg:px-10 bg-gray-100 rounded-[32px] shadow-lg">
+                            <h3 class="font-hiraBold text-2xl sm:text-3xl text-primary mb-8 text-center sm:text-right">
+                                ثبت
+                                نظر جدید</h3>
+                            <div class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="comment-name"
+                                            class="block text-gray-700 text-lg font-iranSemi mb-2">نام
+                                            کاربری شما:</label>
+                                        <input type="text" id="comment-user-name" name="userName"
+                                            class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-lg transition-all duration-300"
+                                            placeholder="نام کاربری خود را وارد کنید..." required>
+                                    </div>
                                 </div>
-                            </div>
-                            <div>
-                                <label for="comment-text" class="block text-gray-700 text-lg font-iranSemi mb-2">نظر
-                                    شما:</label>
-                                <textarea id="comment-text" name="commentText" rows="6"
-                                    class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-lg transition-all duration-300 resize-y"
-                                    placeholder="نظر خود را بنویسید..." required></textarea>
-                            </div>
-                            <div  class="flex justify-end scroll-mt-[120px]"  >
-                                <button  type="button" id="send-comment-btn" onclick="handleCommentSubmit()"
-                                    class="px-8 py-3 mx-auto sm:m-0 hover:opacity-80 transition-opacity bg-primary text-white font-hiraBold text-xl rounded-xl hover:bg-primary-dark  duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-dark focus:ring-offset-2">
-                                    ارسال نظر
-                                </button>
+                                <div>
+                                    <label for="comment-text" class="block text-gray-700 text-lg font-iranSemi mb-2">نظر
+                                        شما:</label>
+                                    <textarea id="comment-text" name="commentText" rows="6"
+                                        class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-lg transition-all duration-300 resize-y"
+                                        placeholder="نظر خود را بنویسید..." required></textarea>
+                                </div>
+                                <div class="flex justify-end scroll-mt-[120px]">
+                                    <button type="button" id="send-comment-btn" onclick="handleCommentSubmit()"
+                                        class="px-8 py-3 mx-auto sm:m-0 hover:opacity-80 transition-opacity bg-primary text-white font-hiraBold text-xl rounded-xl hover:bg-primary-dark  duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-dark focus:ring-offset-2">
+                                        ارسال نظر
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    </div>
-                    
+
                 </div>
             </section>
         </div>
     </main>
     <!-- finish main -->
 
-    <footer   class="bg-[#232323] mt-96 py-10">
+    <footer class="bg-[#232323] mt-96 py-10">
         <div class="container">
             <div class="flex justify-between flex-wrap gap-y-6 md:gap-y-0">
                 <div class="flex gap-x-8 text-white">
-                    <a href="#"
-                        class="footer-active-line inline-flex hover:opacity-65 transition-opacity items-center relative pl-4">صفحه
-                        اصلی</a>
-                    <a href="#"
-                        class="footer-active-line inline-flex hover:opacity-65 transition-opacity items-center relative pl-4">درباره
-                        ما</a>
-                    <a href="#"
-                        class="footer-active-line inline-flex hover:opacity-65 transition-opacity items-center relative pl-4">تماس</a>
+                    <span
+                        class="cursor-pointer footer-active-line inline-flex hover:opacity-65 transition-opacity items-center relative pl-4">صفحه
+                        اصلی</span>
+                    <span
+                        class="cursor-pointer footer-active-line inline-flex hover:opacity-65 transition-opacity items-center relative pl-4">درباره
+                        ما</span>
+                    <span
+                        class="cursor-pointer footer-active-line inline-flex hover:opacity-65 transition-opacity items-center relative pl-4">تماس</span>
                 </div>
                 <div class="flex items-center">
                     <img src="/images/icon/mainIcon.svg" alt="">
@@ -603,15 +565,15 @@
             <div class="flex justify-between text-white flex-wrap gap-y-6 md:gap-y-0">
                 <span>تمامی حقوق برای کاربر این محصول محفوظ است.</span>
                 <div class="gap-x-4 flex items-center">
-                    <a href="#" class="">
+                    <span>
                         <img class="w-7" src="/images/icon/Facebook.png" alt="">
-                    </a>
-                    <a href="#">
+                    </span>
+                    <span>
                         <img class="w-7" src="/images/icon/Twitter.png" alt="">
-                    </a>
-                    <a href="#">
+                    </span>
+                    <span>
                         <img class="w-7" src="/images/icon/instagram.png" alt="">
-                    </a>
+                    </span>
                 </div>
             </div>
 
@@ -621,13 +583,14 @@
 
 
     <script type="module" src="/src/main.js"></script>
-    
+
     <script type="module" src="src/js/index.js"></script>
     <script type="module" src="src/js/panelUser/orders.js"></script>
     <script type="module" src="src/js/register.js"></script>
     <script type="module" src="src/js/searchGlobal.js"></script>
     <script type="module" src="src/js/allTours.js"></script>
-    <script type="module"  src="src/js/funcs/header.js"></script>
+    <script type="module" src="src/js/funcs/header.js"></script>
+    
 </body>
 
 </html>

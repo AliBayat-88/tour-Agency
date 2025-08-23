@@ -117,8 +117,6 @@
                         </div>
                         <ul
                             class="flex items-center justify-center gap-x-2.5 lg:gap-x-4 md:text-base child:text-lg xl:child:text-xl mr-2.5 lg:mr-4 transition-colors">
-                            <li class="hover:text-[#4E30FF]"><a href="#">هتل</a>
-                            </li>
                             <li class="relative group">
                                 <div class="flex items-center">
                                     <a href="#" class="hover:text-[#4E30FF]">تور خارجی</a>
@@ -128,7 +126,7 @@
                                     </svg>
                                 </div>
 
-                                <ul  class="sub-menu-wrappers-foreign absolute child:text-xl border-2 border-gray-600  flex flex-col child:mx-auto top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible child:inline-block md:w-32 lg:w-40 space-y-3 p-4 bg-white dark:bg-zinc-700  transition-all text-zinc-700 text-base dark:text-white  tracking-normal rounded-2xl 
+                                <ul class="sub-menu-wrappers-foreign absolute child:text-xl border-2 border-gray-600  flex flex-col child:mx-auto top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible child:inline-block md:w-32 lg:w-40 space-y-3 p-4 bg-white dark:bg-zinc-700  transition-all text-zinc-700 text-base dark:text-white  tracking-normal rounded-2xl 
                                 left-1/2 transform -translate-x-1/2">
 
                                 </ul>
@@ -147,10 +145,6 @@
                             </li>
                         </ul>
                         </li>
-                        <li><a href="#" class="hover:text-[#4E30FF] transition-colors">سفرنامه</a>
-                        </li>
-                        <li><a href="#" class="hover:text-[#4E30FF] transition-colors">بیمه مسافرتی</a>
-                        </li>
                         </ul>
                         <div class="flex items-center relative mr-3 xl:mr-6">
                             <svg id="search-btn"
@@ -158,7 +152,7 @@
                                 <use href="#searchBox"></use>
                             </svg>
                             <input id="desktop-input" type="text" placeholder="جستجو ..."
-                                class="search p-1.5 lg:pr-8 border border-gray-400 rounded-2xl md:w-32 lg:w-52 xl:w-60 transition-all duration-300 ease-in-out placeholder:text-black text-base focus:ring-2 focus:ring-[#5264FF] focus:border-[#5264FF] focus:outline-none" />
+                                class="search p-1.5 lg:pr-8 border border-gray-400 rounded-2xl md:w-40 lg:w-60 xl:w-72 transition-all duration-300 ease-in-out placeholder:text-black text-base focus:ring-2 focus:ring-[#5264FF] focus:border-[#5264FF] focus:outline-none" />
 
                         </div>
                     </div>
@@ -216,9 +210,8 @@
             </div>
         </div>
 
-        <ul class="flex flex-col items-center justify-center space-y-6 child:text-xl">
-            <li class="pt-4"><a href="#">هتل</a>
-            </li>
+        <ul class="flex flex-col items-center justify-center child:mt-6 child:text-xl">
+            
             <li class="relative">
                 <button class="menu-open transition-all flex items-center justify-center w-full">
                     تور خارجی
@@ -242,11 +235,6 @@
                     class="sub-menu-wrapper submenu hidden mt-2 border border-gray-600 space-y-2 bg-white text-black  rounded-xl p-4 w-40 shadow-md md:absolute md:top-full md:left-1/2 md:-translate-x-1/2 md:opacity-0 md:invisible  md:group-hover:opacity-100 md:group-hover:visible md:flex child:text-xl  transition-all duration-300 ease-in-out">
                     
                 </ul>
-            </li>
-
-            <li><a href="#">سفرنامه</a>
-            </li>
-            <li><a href="#">بیمه مسافرتی</a>
             </li>
         </ul>
         <div class="flex items-center justify-center my-8 relative">
@@ -277,11 +265,11 @@
 
             <section class="popular-tours">
                 <div class="flex justify-between items-end mt-28 mb-16 relative">
-                    <div class="flex items-end gap-x-2 mt-8">
+                    <div class="flex flex-wrap sm:flex-nowrap items-end mt-8">
                         <h2 class="text-xl md:text-3xl font-hiraBold">تمام تور ها</h2>
                         <img src="/images/icon/emoji_u1f5fc.png" alt="">
                         <div
-                            class="hidden lg:flex items-center gap-x-6 child:tracking-tighter child:text-xl child:font-iranSemi">
+                            class="flex items-center mt-5 sm:mt-0 gap-6 child:tracking-tighter child:text-xl child:font-iranSemi">
                             <a href="#" data-filter="all"
                                 class="hover:text-[#4E30FF] transition-colors tour-all-filter active-tour">همه تور
                                 ها</a>
@@ -300,6 +288,45 @@
             </section>
         </div>
     </main>
+
+    <footer class="bg-[#232323] mt-96 py-10">
+        <div class="container">
+            <div class="flex justify-between flex-wrap gap-y-6 md:gap-y-0">
+                <div class="flex gap-x-8 text-white">
+                    <a href="#"
+                        class="footer-active-line inline-flex hover:opacity-65 transition-opacity items-center relative pl-4">صفحه
+                        اصلی</a>
+                    <a href="#"
+                        class="footer-active-line inline-flex hover:opacity-65 transition-opacity items-center relative pl-4">درباره
+                        ما</a>
+                    <a href="#"
+                        class="footer-active-line inline-flex hover:opacity-65 transition-opacity items-center relative pl-4">تماس</a>
+                </div>
+                <div class="flex items-center">
+                    <img src="/images/icon/mainIcon.svg" alt="">
+                    <span class="font-hiraRegular text-lg lg:text-xl xl:text-2xl text-white">سفرکن</span>
+                </div>
+            </div>
+        </div>
+        <div class="w-[89.5%] bg-[#EDEDED] h-[1px] rounded-xl left-px justify-start my-10"></div>
+        <div class="container">
+            <div class="flex justify-between text-white flex-wrap gap-y-6 md:gap-y-0">
+                <span>تمامی حقوق برای کاربر این محصول محفوظ است.</span>
+                <div class="gap-x-4 flex items-center">
+                    <a href="#" class="">
+                        <img class="w-7" src="/images/icon/Facebook.png" alt="">
+                    </a>
+                    <a href="#">
+                        <img class="w-7" src="/images/icon/Twitter.png" alt="">
+                    </a>
+                    <a href="#">
+                        <img class="w-7" src="/images/icon/instagram.png" alt="">
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
 
     <script type="module" src="/src/main.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

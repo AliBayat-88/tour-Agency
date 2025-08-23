@@ -1,8 +1,9 @@
-import { addTour, alternativeAdminInfo, determindFinalSearchValue, editTour, getAllTours, manageBars,  } from "./funcs/tours.js"
+import { addTour, alternativeAdminInfo, determindFinalSearchValue, editTour, getAllTours, identifyUserRole, manageBars,  } from "./funcs/tours.js"
 
 window.editTour = editTour
 
 window.addEventListener("DOMContentLoaded" , () => {
+    identifyUserRole()
     const addTourBtn = document.getElementById("add-tour-btn")
     const searchTourList = document.getElementById("search-tour-list")
 
@@ -19,6 +20,8 @@ window.addEventListener("DOMContentLoaded" , () => {
         determindFinalSearchValue(e.target.value)
     })
     setMenuItemStyle()
+
+    
     
 })
 

@@ -12,6 +12,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const logoutBtnMobile = document.getElementById("logout-btn-mobile")
     const clearAllOrders = document.getElementById("clear-all-orders")
     const tourListOrders = document.getElementById("tour-list-orders")
+    
 
 
     logoutBtn.addEventListener("click", async e => {
@@ -43,15 +44,44 @@ window.addEventListener("DOMContentLoaded", () => {
 
     filterSort = "all"
 
-    sortFilterElement.addEventListener("change", (e) => {
-        filterSort = e.target.value
-        filterUsersOrders(filterSort)
-    })
+   // متغیرهای global برای نگهداری مقادیر فیلتر
+let currentFilterSort = null;
+let currentStatusFilter = null;
 
-    statusFilterElement.addEventListener("change", e => {
-        filterSort = e.target.value
-        filterUsersOrders(filterSort)
-    })
+// Event listener برای مرتب‌سازی (قیمت، امتیاز و...)
+sortFilterElement.addEventListener("change", (e) => {
+    currentFilterSort = e.target.value;
+    console.log("Sort changed to:", currentFilterSort);
+    // فراخوانی با هر دو پارامتر
+    filterUsersOrders(currentFilterSort, currentStatusFilter);
+});
+
+// Event listener برای وضعیت پرداخت
+statusFilterElement.addEventListener("change", (e) => {
+    currentStatusFilter = e.target.value; // ✅ statusFilter درست
+    console.log("Status changed to:", currentStatusFilter);
+    // فراخوانی با هر دو پارامتر
+    filterUsersOrders(currentFilterSort, currentStatusFilter);
+});
+
+// تابع کمکی برای ریست کردن فیلترها
+function resetFilters() {
+    currentFilterSort = null;
+    currentStatusFilter = null;
+    getAllOrders(); // نمایش همه سفارشات
+}
+
+// مثال استفاده:
+// اگر می‌خواید فقط یکی رو فیلتر کنید:
+function applyOnlyStatusFilter(status) {
+    currentStatusFilter = status;
+    filterUsersOrders(currentFilterSort, currentStatusFilter);
+}
+
+function applyOnlySortFilter(sort) {
+    currentFilterSort = sort;
+    filterUsersOrders(currentFilterSort, currentStatusFilter);
+}
 
     clearAllOrders.addEventListener("click", () => {
         removeAllUserOrders()

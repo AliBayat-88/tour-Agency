@@ -9,7 +9,7 @@ const getAllComment = async () => {
 
     comments.forEach((comment, index) => {
         commentList.insertAdjacentHTML("beforeend", `
-                <tr class="child:text-lg">
+                <tr class="child:text-lg ${comment.is_approved ? `bg-lime-500 rounded-xl` : ``}">
                 <td class="p-3 text-center">${formatPriceInPersian(index++)}</td>
                 <td class="p-3 text-center"><span>${comment.name}</span></td>
                 <td class="p-3 text-center">

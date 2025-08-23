@@ -21,114 +21,219 @@ const getUserData = async () => {
         name.textContent = userInfo.name
     })
     phoneNumber.forEach(phone => {
-        phone.textContent = userInfo.phoneNumber
+        phone.textContent = formatPriceInPersian(userInfo.phoneNumber)
     })
 }
 
 const getAllOrders = async () => {
+  const tourListOrders = document.getElementById("tour-list-orders");
+  if (!tourListOrders) {
+    console.error("#tourListOrders not found");
+    return;
+  }
+  tourListOrders.innerHTML = "";
 
-    const { data: { user } } = await supabase.auth.getUser();
-    const { data: userOrderData, error: err } = await supabase
-        .from("orders")
-        .select(`
-    id,
-    quantity,
-    created_at,
-    isPaid,
-    tours (
+  const { data: { user }, error: authErr } = await supabase.auth.getUser();
+  if (authErr || !user) {
+    tourListOrders.insertAdjacentHTML(
+      "beforeend",
+      `<tr><td colspan="5" class="text-center">برای دیدن سفارشات وارد شوید.</td></tr>`
+    );
+    return;
+  }
+
+  // نسخه‌ی ساده: اگر FK از orders.tour_id به tours.id داری، همین جواب می‌دهد
+  const { data: rows, error } = await supabase
+    .from("orders")
+    .select(`
+      id,
+      quantity,
+      created_at,
+      isPaid,
+      total_price,
+      tour_id,
+      tours (
         id,
         price,
         score,
         name,
         offer
-    )
-`).eq("user_id", user.id)
-
-    userOrderData.forEach((order, index) => {
-        const tourPrice = order.tours.price;
-        const tourOffer = Number(order.tours.offer);
-        const finalPrice = tourOffer > 0 ? (tourPrice - (tourPrice * tourOffer / 100)) : tourPrice;
-
-        tourListOrders.insertAdjacentHTML("beforeend", `
-        <tr class="child:text-sm child:lg:text-base">
-            <td class="p-1.5 sm:p-2 lg:p-3 text-center">${formatPriceInPersian(index++)}</td>
-            <td class="p-1.5 sm:p-2 lg:p-3 text-center">${order.tours.name.slice(4)}</td>
-            <td class="p-1.5 sm:p-2 lg:p-3 text-center">${formatPriceInPersian(finalPrice)}</td>
-            <td class="p-1.5 sm:p-2 lg:p-3 text-center">${convertScoreToPersian(order.tours.score)}</td>
-            <td class="p-1.5 sm:p-2 lg:p-3 text-center">
-            ${order.isPaid === false ? `
-                <span class=" sm:px-2 text-xs sm:text-sm lg:text-base lg:px-3.5  sm:py-1 lg:py-1.5 sm:bg-purple-200 sm:bg-opacity-40 rounded-xl text-primary">انتظار</span>
-                `: `
-                    <span class=" sm:px-2 text-xs sm:text-sm lg:text-base lg:px-3.5  sm:py-1 lg:py-1.5 sm:bg-green-200 sm:bg-opacity-40 rounded-xl text-green-500">پرداخت شده</span>
-                `}
-            </td>
-        </tr>
+      )
     `)
-    })
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
 
+  if (error) {
+    console.error("Error fetching orders:", error);
+    tourListOrders.insertAdjacentHTML(
+      "beforeend",
+      `<tr><td colspan="5" class="text-center text-red-500">خطا در بارگذاری سفارشات.</td></tr>`
+    );
+    return;
+  }
+
+  if (!rows || rows.length === 0) {
+    tourListOrders.insertAdjacentHTML(
+      "beforeend",
+      `<tr><td colspan="5" class="text-center">هیچ سفارشی ثبت نشده است.</td></tr>`
+    );
+    return;
+  }
+
+  rows.forEach((order, idx) => {
+    const tourObj = order.tours; // ممکنه null باشه اگر رابطه درست تنظیم نشده
+    const tourName = tourObj?.name ?? `تور #${order.tour_id}`;
+    const basePrice = Number(tourObj?.price ?? 0);
+    const offerPct  = Number(tourObj?.offer ?? 0);
+
+    // اگر total_price در سفارش ذخیره شده، همونو نمایش بده؛ وگرنه از قیمت/تخفیف تور محاسبه کن
+    const unitPrice = (typeof order.total_price === "number" && !Number.isNaN(order.total_price))
+      ? order.total_price
+      : Math.round(basePrice - (basePrice * offerPct / 100));
+
+    const qty = Number(order.quantity ?? 1);
+    const finalPriceForRow = unitPrice * qty;
+
+    tourListOrders.insertAdjacentHTML(
+      "beforeend",
+      `
+      <tr class="child:text-sm child:lg:text-base">
+        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${formatPriceInPersian(idx + 1)}</td>
+        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${tourName}</td>
+        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${Number(!order.total_price) ? `${Number(order.tours.offer > 0) ? formatPriceInPersian(order.tours.price - (order.tours.price * order.tours.offer / 100)) : formatPriceInPersian(order.tours.price)}` :formatPriceInPersian(finalPriceForRow)}</td>
+        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${convertScoreToPersian(tourObj?.score ?? 0)}</td>
+        <td class="p-1.5 sm:p-2 lg:p-3 text-center">
+          ${
+            order.isPaid
+              ? `<span class="sm:px-2 text-xs sm:text-sm lg:text-base lg:px-3.5 sm:py-1 lg:py-1.5 sm:bg-green-200 sm:bg-opacity-40 rounded-xl text-green-500">پرداخت شده</span>`
+              : `<span class="sm:px-2 text-xs sm:text-sm lg:text-base lg:px-3.5 sm:py-1 lg:py-1.5 sm:bg-purple-200 sm:bg-opacity-40 rounded-xl text-primary">انتظار</span>`
+          }
+        </td>
+      </tr>
+      `
+    );
+  });
 };
 
-const filterUsersOrders = async (filterSort, statusFilter) => {
+const filterUsersOrders = async (filterSort = null, statusFilter = null) => {
+  console.log("🚀 Filter called with:", { filterSort, statusFilter });
+  
+  const tourListOrders = document.getElementById("tour-list-orders");
+  if (!tourListOrders) {
+    console.error("#tour-list-orders not found");
+    return;
+  }
 
-    const { data: { user }, error: userError } = await supabase.auth.getUser();
-    const { data: userOrderData, error: err } = await supabase
-        .from("orders")
-        .select(`
-            id,           
-            quantity,    
-            created_at,  
-            isPaid, 
-            tours (       
-                id,      
-                price,    
-                score ,
-                name    
-            )
-        `).eq('user_id', user.id);
+  const { data: { user }, error: authErr } = await supabase.auth.getUser();
+  if (authErr || !user) {
+    tourListOrders.innerHTML = `<tr><td colspan="5" class="text-center">برای دیدن سفارشات وارد شوید.</td></tr>`;
+    return;
+  }
 
-    let filteredOrders = [...userOrderData]
+  const { data: rows, error } = await supabase
+    .from("orders")
+    .select(`
+      id,
+      quantity,
+      created_at,
+      isPaid,
+      total_price,
+      tour_id,
+      tours (
+        id,
+        price,
+        score,
+        name,
+        offer
+      )
+    `)
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
 
-    if (filterSort === "cheapest") {
-        filteredOrders.sort((a, b) => a.tours.price - b.tours.price)
+  if (error) {
+    console.error("Error fetching orders:", error);
+    tourListOrders.innerHTML = `<tr><td colspan="5" class="text-center text-red-500">خطا در بارگذاری سفارشات.</td></tr>`;
+    return;
+  }
 
-    } else if (filterSort === "most expensive") {
-        filteredOrders.sort((a, b) => b.tours.price - a.tours.price)
+  if (!rows || rows.length === 0) {
+    tourListOrders.innerHTML = `<tr><td colspan="5" class="text-center">هیچ سفارشی ثبت نشده است.</td></tr>`;
+    return;
+  }
 
-    } else if (filterSort === "score") {
-        filteredOrders.sort((a, b) => b.tours.score - a.tours.score)
+  function calculateTotalPrice(order) {
+    const qty = Number(order.quantity ?? 1);
+    
+    if (typeof order.total_price === "number" && !Number.isNaN(order.total_price) && order.total_price > 0) {
+      return order.total_price;
     } else {
-        filteredOrders = filteredOrders
+      const basePrice = Number(order.tours?.price ?? 0);
+      const offerPct = Number(order.tours?.offer ?? 0);
+      const unitPrice = Math.round(basePrice - (basePrice * offerPct / 100));
+      return unitPrice * qty;
     }
+  }
 
-    if (filterSort === "paid") {
-        filteredOrders = filteredOrders.filter(order => order.isPaid === true)
-    } else if (filterSort === "expectation") {
-        filteredOrders = filteredOrders.filter(order => order.isPaid === false)
-    } else {
-        filteredOrders = filteredOrders
-    }
+  let filteredOrders = [...rows];
+  console.log("Starting with:", filteredOrders.length, "orders");
 
-    tourListOrders.textContent = ''
-    filteredOrders.forEach((order, index) => {
-        tourListOrders.insertAdjacentHTML("beforeend", `
-                <tr class="child:text-sm child:lg:text-base">
-                        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${formatPriceInPersian(index++)}</td>
-                        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${order.tours.name.slice(4)}</td>
-                        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${formatPriceInPersian(order.tours.price)}</td>
-                        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${convertScoreToPersian(order.tours.score)}</td>
-                        <td class="p-1.5 sm:p-2 lg:p-3 text-center">
-                        ${!order.isPaid ? `
-                              <span class=" sm:px-2 text-xs sm:text-sm lg:text-base lg:px-3.5  sm:py-1 lg:py-1.5 sm:bg-purple-200 sm:bg-opacity-40 rounded-xl text-primary">انتظار</span>
-                            `: `
-                                <span class=" sm:px-2 text-xs sm:text-sm lg:text-base lg:px-3.5  sm:py-1 lg:py-1.5 sm:bg-green-200 sm:bg-opacity-40 rounded-xl text-green-500">پرداخت شده</span>
-                            `}
-                      
-                        </td>
-                    </tr>
-            `)
-    })
+  if (statusFilter === "paid") {
+    filteredOrders = filteredOrders.filter(order => order.isPaid === true);
+    console.log("After PAID filter:", filteredOrders.length);
+  } else if (statusFilter === "expectation") {
+    filteredOrders = filteredOrders.filter(order => order.isPaid === false);
+    console.log("After EXPECTATION filter:", filteredOrders.length);
+  }
 
-}
+  if (filterSort === "cheapest") {
+    filteredOrders.sort((a, b) => {
+      const priceA = calculateTotalPrice(a);
+      const priceB = calculateTotalPrice(b);
+      return priceA - priceB;
+    });
+    console.log("✅ Sorted by: cheapest");
+  } else if (filterSort === "most_expensive") {
+    filteredOrders.sort((a, b) => {
+      const priceA = calculateTotalPrice(a);
+      const priceB = calculateTotalPrice(b);
+      return priceB - priceA;
+    });
+    console.log("✅ Sorted by: most expensive");
+  } else if (filterSort === "score") {
+    filteredOrders.sort((a, b) => Number(b.tours?.score ?? 0) - Number(a.tours?.score ?? 0));
+    console.log("✅ Sorted by: score");
+  }
+
+
+  tourListOrders.innerHTML = "";
+  
+  if (filteredOrders.length === 0) {
+    tourListOrders.innerHTML = `<tr><td colspan="5" class="text-center">هیچ سفارشی با این فیلترها یافت نشد.</td></tr>`;
+    return;
+  }
+
+  filteredOrders.forEach((order, idx) => {
+    const tourObj = order.tours;
+    const tourName = tourObj?.name ?? `تور #${order.tour_id}`;
+    
+    const displayPrice = calculateTotalPrice(order);
+
+    tourListOrders.insertAdjacentHTML("beforeend", `
+      <tr class="child:text-sm child:lg:text-base">
+        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${idx + 1}</td>
+        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${tourName}</td>
+        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${formatPriceInPersian(displayPrice)}</td>
+        <td class="p-1.5 sm:p-2 lg:p-3 text-center">${convertScoreToPersian(tourObj?.score ?? 0)}</td>
+        <td class="p-1.5 sm:p-2 lg:p-3 text-center">
+          ${order.isPaid
+            ? `<span class="sm:px-2 text-xs sm:text-sm lg:text-base lg:px-3.5 sm:py-1 lg:py-1.5 sm:bg-green-200 sm:bg-opacity-40 rounded-xl text-green-500">پرداخت شده</span>`
+            : `<span class="sm:px-2 text-xs sm:text-sm lg:text-base lg:px-3.5 sm:py-1 lg:py-1.5 sm:bg-purple-200 sm:bg-opacity-40 rounded-xl text-primary">انتظار</span>`
+          }
+        </td>
+      </tr>
+    `);
+  });
+};
 
 const removeAllUserOrders = async () => {
     const { data: { user }, error: userError } = await supabase.auth.getUser();

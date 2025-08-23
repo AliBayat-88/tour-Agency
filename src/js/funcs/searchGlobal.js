@@ -3,149 +3,210 @@ import { toPersianDigits, convertScoreToPersian, formatGregorianToPersianShort, 
 
 let countTour = localStorage.getItem("count")
 
-const searchGlobalTours = async () => {
-    const searchResultWrapper = document.getElementById("search-result");
-    const searchTitle = document.getElementById("search-title");
+function updateUIToNoOffer_Search(tourId, originalPrice) {
+  const cards = document.querySelectorAll(`[data-tour-id-card="${tourId}"]`);
+  
+  cards.forEach(card => {
+    const badge = card.querySelector(".offer-badge, .offer");
+    if (badge) badge.remove();
 
-    if (!searchResultWrapper || !searchTitle) {
-        console.warn("Search result wrapper or title not found.");
-        return;
+    // همه تایمرها رو پیدا کن و حذف کن
+    const timers = card.querySelectorAll("[id*='timer-']");
+    timers.forEach(timer => {
+      const timerContainer = timer.parentElement;
+      if (timerContainer) timerContainer.remove();
+    });
+
+    const priceBlock = card.querySelector(".price-block");
+    if (priceBlock) {
+      priceBlock.classList.remove("line-details-price");
+      priceBlock.innerHTML = `
+        <div>
+          <span class="text-xl font-iranSemi">${formatPriceInPersian(originalPrice)}</span>
+          <span class="text-black text-opacity-40">هر فرد</span>
+        </div>
+
+        <div onclick="handleBasketClick(${tourId})"
+          class="w-12 xl:w-14 h-12 xl:h-14 bg-[#5264FF] hover:opacity-85 transition-opacity rounded-full flex justify-center items-center cursor-pointer">
+          <svg class="w-8 h-8 text-white"><use href="#plus"></use></svg>
+        </div>
+      `;
+    }
+  });
+}
+
+function startDiscountTimer_Search(elementId, endDateISO, tour) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+
+  const endTs = new Date(endDateISO).getTime();
+  let intervalId = null;
+
+  const tick = async () => {
+    const now = Date.now();
+    const distance = endTs - now;
+
+    if (distance <= 0) {
+      clearInterval(intervalId);
+      el.textContent = "تخفیف به پایان رسید!";
+
+      try {
+        await supabase.from("tours")
+          .update({ offer: 0, discount_end_date: null })
+          .eq("id", tour.id);
+      } catch (e) {
+        console.warn("Server update failed on offer end (search):", e);
+      }
+
+      updateUIToNoOffer_Search(tour.id, Number(tour.price ?? 0));
+      return;
     }
 
-    const searchResult = new URLSearchParams(window.location.search).get("resultSearch");
-    
-    if (!searchResult || searchResult.trim() === '') {
-        searchTitle.textContent = "نتیجه جستجو:";
-        searchResultWrapper.className = "flex justify-center";
-        searchResultWrapper.innerHTML = `
-            <div class="flex items-center w-max p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50">
+    const hh = toPersianDigits(String(Math.floor(distance / (1000 * 60 * 60))).padStart(2, "0"));
+    const mm = toPersianDigits(String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0"));
+    const ss = toPersianDigits(String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, "0"));
+
+    el.innerHTML = `<span class="font-iranBold text-xl">${hh}:${mm}:${ss}</span>`;
+  };
+
+  tick();
+  intervalId = setInterval(tick, 1000);
+}
+
+const searchGlobalTours = async () => {
+  const searchResultWrapper = document.getElementById("search-result");
+  const searchTitle = document.getElementById("search-title");
+
+  if (!searchResultWrapper || !searchTitle) {
+    console.warn("Search result wrapper or title not found.");
+    return;
+  }
+
+  const searchResult = new URLSearchParams(window.location.search).get("resultSearch");
+
+  if (!searchResult || searchResult.trim() === '') {
+    searchTitle.textContent = "نتیجه جستجو:";
+    searchResultWrapper.className = "flex justify-center";
+    searchResultWrapper.innerHTML = `<div class="...">لطفاً یک کلمه برای جستجو وارد کنید.</div>`;
+    return;
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from("tours")
+      .select("*")
+      .ilike("name", `%${searchResult}%`);
+
+    if (error) throw error;
+
+    searchTitle.textContent = `نتیجه جستجوی "${searchResult}" :`;
+    searchResultWrapper.innerHTML = '';
+
+    if (!data || data.length === 0) {
+      searchResultWrapper.className = "flex justify-center";
+      searchResultWrapper.innerHTML = `<div class="flex items-center w-max p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50>
                 <svg class="shrink-0 inline w-8 h-8 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
                 </svg>
                 <span class="sr-only">Info</span>
                 <div>
-                    <span class="font-medium text-xl">لطفاً یک کلمه برای جستجو وارد کنید.</span> 
+                    <span class="font-medium text-xl">جستجوی <span class = "font-iranBlack text-2xl">${searchResult}</span> یافت نشد! <span>لطفا واژه های دیگری برای جستجو پیدا کنید</span> </span> 
                 </div>
+                </div>`;
+      return;
+    }
+
+    searchResultWrapper.className = "grid grid-cols-12 gap-y-3 gap-x-3 justify-items-center";
+
+    data.forEach(tour => {
+      const originalPrice   = Number(tour.price ?? 0);
+      const offerPercentage = Number(tour.offer ?? 0);
+      const hasOffer        = offerPercentage > 0;
+      const discountedPrice = Math.round(originalPrice - (originalPrice * offerPercentage / 100));
+
+      const cardHTML = `
+        <div data-tour-id-card="${tour.id}" data-original-price="${originalPrice}"
+          class="relative col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 border rounded-3xl border-gray-300 px-3 xl:px-4 py-2 xl:py-3">
+          <div>
+            <a href="tourDetails.html?id=${tour.id}">
+              <img class="rounded-3xl" src="${tour.picture}" alt="${tour.name}">
+            </a>
+
+            <div class="flex justify-between items-center my-2.5">
+              <h3 class="text-xl font-iranSemi">${tour.name}</h3>
+              <div>
+                <span class="flex gap-x-1">
+                  <img class="w-6 h-6" src="/images/icon/icons8-star.gif">
+                  <span class="text-xl">${convertScoreToPersian(tour.score)}</span>
+                </span>
+              </div>
             </div>
-        `;
-        return;
-    }
+            <div class="flex items-center justify-between py-2.5">
+            <span class="text-[#404040] text-opacity-60 font-iranSemi">${toPersianDigits(tour.howDay)} روز و ${toPersianDigits(tour.howNight)} شب</span>
+            <div class="text-[#404040] flex justify-center items-start gap-x-0.5 text-opacity-60 font-iranSemi">
+              <img class="w-5 h-5" src="/images/icon/icons8-user-30.png" alt="">
+              <span class="people-registered text-lg">${formatPriceInPersian(tour.booked_count)}</span>
+            </div>
+          </div>
+           
 
-    try {
-        
-        const { data, error } = await supabase
-            .from("tours")
-            .select("*")
-            .ilike("name", `%${searchResult}%`);
+            <div class="flex justify-between items-center my-2.5 ${hasOffer ? `line-details-price` : ``} pb-1 price-block">
+              ${
+                hasOffer
+                  ? `
+                    <div class="flex flex-col">
+                      <div class="flex items-center">
+                        <span class="text-xl opacity-40 line-through">${formatPriceInPersian(originalPrice)}</span>
+                        <span class="text-black text-opacity-40 pr-1">هر فرد</span>
+                      </div>
+                      <div>
+                        <span class="text-xl text-[#5264FF]">${formatPriceInPersian(discountedPrice)}</span>
+                        <span class="text-black text-opacity-40">هر فرد</span>
+                      </div>
+                    </div>`
+                  : `<div><span class="text-xl">${formatPriceInPersian(originalPrice)}</span><span class="text-black text-opacity-40">هر فرد</span></div>`
+              }
 
+              <div onclick="handleBasketClick(${tour.id})" class="w-12 xl:w-14 h-12 xl:h-14 bg-[#5264FF] rounded-full flex justify-center items-center cursor-pointer">
+                <svg class="w-8 h-8 text-white"><use href="#plus"></use></svg>
+              </div>
+            </div>
+          </div>
 
-        if (error) {
-            throw error;
-        }
+          ${hasOffer ? `
+            <div class="absolute top-[14px] right-5 offer">
+              <img class="relative md:[83px] w-16" src="/images/image/Vector.png">
+              <div class="flex flex-col justify-center items-center text-white bottom-[7px] right-3 absolute">
+                <span class="font-iranBold text-lg">${toPersianDigits(offerPercentage)}%</span>
+                <span class="text-sm">تخفیف</span>
+              </div>
+            </div>
 
-        if (!data || data.length === 0) {
-            searchTitle.textContent = `نتیجه جستجوی "${searchResult}" :`;
-            searchResultWrapper.className = "flex justify-center";
-            // اصلاح خطای سینتکسی در HTML
-            searchResultWrapper.innerHTML = `
-                <div class="flex items-center w-max p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50">
-                    <svg class="shrink-0 inline w-8 h-8 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
-                    </svg>
-                    <span class="sr-only">Info</span>
-                    <div>
-                        <span class="font-medium text-xl">جستجوی <span class="font-iranBlack text-2xl">${searchResult}</span> یافت نشد! <span>لطفا واژه های دیگری برای جستجو پیدا کنید</span></span> 
-                    </div>
-                </div>
-            `;
-        } else {
-            searchTitle.textContent = `نتیجه جستجوی "${searchResult}" :`;
-            searchResultWrapper.className = "grid grid-cols-12 gap-y-3 gap-x-3 justify-items-center";
-            searchResultWrapper.innerHTML = '';
-            
-            
-            data.forEach(tour => {
-                // اصلاح خطای سینتکسی در HTML
-                searchResultWrapper.insertAdjacentHTML("beforeend", `
-                    <div class="relative col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3 border rounded-3xl border-gray-300 px-3 xl:px-4 py-2 xl:py-3">
-                        <div>
-                            <a href="tourDetails.html?id=${tour.id}" class="">
-                                <img class="rounded-3xl" src="${tour.picture}" alt="${tour.name}">
-                            </a>
-                            <div class="flex justify-between items-center my-2.5">
-                                <h3 class="text-xl font-iranSemi">${tour.name}</h3>
-                                <div>
-                                    <span class="flex items-center gap-x-1">
-                                        <img class="w-6 h-6" src="/images/icon/icons8-star-48.png" alt="">
-                                        <span class="text-xl text-[#404040] font-iranSemi">${convertScoreToPersian(tour.score)}</span>
-                                    </span>
-                                </div>
-                            </div>
-                            <span class="text-[#404040] text-opacity-60 font-iranSemi">${toPersianDigits(tour.howDay)} روز و ${toPersianDigits(tour.howNight)} شب</span>
-                            <div class="flex justify-between items-center my-2.5">
-                                ${Number(tour.offer) > 0 ?
-                                `
-                                <div class="flex flex-col justify-start">
-                                    <div class="flex items-center">
-                                        <span class="text-xl font-iranSemi text-black opacity-40 line-through">${formatPriceInPersian(tour.price)}</span>
-                                        <span class="text-black text-opacity-40 pr-1">هر فرد</span>
-                                    </div>
-                                    <div>
-                                        <span class="text-xl font-iranSemi text-[#5264FF]">${formatPriceInPersian(tour.price - (tour.price * Number(tour.offer) / 100))}</span>
-                                        <span class="text-black text-opacity-40">هر فرد</span>
-                                    </div>
-                                </div>
-                                ` : 
-                                `
-                                <div>
-                                    <span class="text-xl font-iranSemi">${formatPriceInPersian(tour.price)}</span>
-                                    <span class="text-black text-opacity-40">هر فرد</span>
-                                </div>
-                                `
-                                }
-                                <div onclick="handleBasketClick(${tour.id})"
-                                    class="w-12 xl:w-14 h-12 xl:h-14 bg-[#5264FF] hover:opacity-85 transition-opacity rounded-full flex justify-center items-center cursor-pointer">
-                                    <svg class="w-8 h-8 text-white">
-                                        <use href="#plus"></use>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                        ${Number(tour.offer) > 0 ? 
-                            `
-                            <div class="absolute top-[14px] right-5">
-                                <img class="relative md:[83px] w-16" src="/images/image/Vector.png" alt="">
-                                <div
-                                    class="flex flex-col justify-center items-center text-white bottom-[7px] right-3 md:bottom-[7px] md:right-[11px] absolute">
-                                    <span class="font-iranBold text-lg md:text-xl">${toPersianDigits(Number(tour.offer))}%</span>
-                                    <span class="text-sm md:text-base">تخفیف</span>
-                                </div>
-                            </div>
-                            ` : ''}
-                    </div>
-                `);
-            });
-        }
-    } catch (error) {
-        console.error("Error fetching search results:", error.message);
-        if (searchResultWrapper) {
-            searchResultWrapper.className = "flex justify-center";
-            searchResultWrapper.innerHTML = `
-                <div class="text-center text-red-500 p-8">
-                    <p>خطا در بارگذاری نتایج جستجو: ${error.message}</p>
-                </div>
-            `;
-        }
-    }
+            <div class="flex justify-center items-center py-4">
+              <div class="flex-grow h-[1px] bg-[#ff8f50] mx-4"></div>
+              <div id="search-timer-${tour.id}" class="text-[#ff8f50] font-iranBold text-xl"></div>
+              <div class="flex-grow h-[1px] bg-[#ff8f50] mx-4"></div>
+            </div>` : ``}
+        </div>
+      `;
+
+      searchResultWrapper.insertAdjacentHTML("beforeend", cardHTML);
+
+      if (hasOffer && tour.discount_end_date) {
+        startDiscountTimer_Search(`search-timer-${tour.id}`, tour.discount_end_date, tour);
+      }
+    });
+  } catch (error) {
+    console.error("Error fetching search results:", error.message);
+    searchResultWrapper.innerHTML = `<div class="text-red-500">خطا در بارگذاری نتایج جستجو</div>`;
+  }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
-    searchGlobalTours();
-});
 
 document.addEventListener('DOMContentLoaded', () => {
     searchGlobalTours();
 });
+
 
 const handleBasketClick = async (tourId) => {
     

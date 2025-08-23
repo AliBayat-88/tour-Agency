@@ -23,14 +23,13 @@ window.addEventListener("DOMContentLoaded", async e => {
       const currentTourId = getUrlParams("id");
 
       if (currentTourId) {
-        addOrReserveTour(currentTourId, true); 
+        addOrReserveTour(currentTourId, true);
       } else {
         console.error("شناسه تور برای رزرو پیدا نشد.");
         alert("خطا: شناسه تور برای رزرو پیدا نشد.");
       }
     });
   }
-
   await manageSearchInputes()
 
   basketelem.textContent = formatPriceInPersian(localStorage.getItem("count"))

@@ -10,7 +10,7 @@ const getAllUsers = async () => {
 
     users.forEach((user, index) => {
         usersList.insertAdjacentHTML("beforeend", `
-                <tr class="child:text-lg">
+                <tr class="child:text-lg ${user.is_blocked ? `bg-red-400 child:text-white` : ``} rounded-2xl">
                 <td class="p-3 text-center">${formatPriceInPersian(index++)}</td>
                 <td class="p-3 text-center"><span>${user.name}</span></td>
                 <td class="p-3 text-center">${user.email}</td>
@@ -19,9 +19,11 @@ const getAllUsers = async () => {
                 <td class="p-3 text-center">
                     <button data-user-id="${user.id}" type="button" class="change-role-btn text-white bg-primary hover:opacity-70 focus:outline-none focus:ring-4 rounded-full text-lg transition-opacity px-5 py-2.5 text-center">تغییر نقش</button>
                 </td>
-                <td class="p-3 text-center">
+                ${!user.is_blocked ? `<td class="p-3 text-center">
                    <button data-user-id="${user.id}" type="button" class="block-btn text-white bg-red-500 hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-red-300 rounded-full text-lg px-5 py-2.5 text-center">مسدود</button>
-                </td>
+                </td>` : `<td class="p-3 text-center">
+                   <button data-user-id="${user.id}" type="button" class="block-btn text-white bg-gray-500 hover:bg-gray-600 focus:outline-none focus:ring-4 focus:ring-gray-300 rounded-full text-lg px-5 py-2.5 text-center">رفع مسدودیت</button>`}
+                
                 <td class="p-3 text-center">
                    <button data-user-id="${user.id}" type="button" class="remove-btn text-white bg-red-500 hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-red-300 rounded-full text-lg px-5 py-2.5 text-center">حذف</button>
                 </td>
@@ -57,65 +59,45 @@ const getAllUsers = async () => {
 }
 
 const renderUsers = async (users) => {
+  usersList.textContent = '';
 
-    usersList.textContent = '';
-
-    if (users && users.length) {
-        users.forEach((user, index) => {
-            usersList.insertAdjacentHTML("beforeend", `
-                <tr class="isBlock child:text-lg">
-                <td class="p-3 text-center">${formatPriceInPersian(index++)}</td>
-                <td class="p-3 text-center"><span>${user.name}</span></td>
-                <td class="p-3 text-center">${user.email}</td>
-                <td class="p-3 text-center">${formatPriceInPersian(user.phoneNumber)}</td>
-                <td class="p-3 text-center">${user.isAdmin !== true ? "کاربر" : "ادمین"}</td>
-                <td class="p-3 text-center">
-                    <button data-user-id="${user.id}" type="button" class="change-role-btn text-white bg-primary hover:opacity-70 focus:outline-none focus:ring-4 rounded-full text-lg transition-opacity px-5 py-2.5 text-center">تغییر نقش</button>
-                </td>
-                <td class="p-3 text-center">
-                   <button data-user-id="${user.id}" type="button" class="block-btn text-white bg-red-500 hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-red-300 rounded-full text-lg px-5 py-2.5 text-center">مسدود</button>
-                </td>
-                <td class="p-3 text-center">
-                   <button data-user-id="${user.id}"  type="button" class="remove-btn text-white bg-red-500 hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-red-300 rounded-full text-lg px-5 py-2.5 text-center">حذف</button>
-                </td>
-            </tr>
-            `)
-        })
-    } else {
-        usersList.insertAdjacentHTML("beforeend", `
-                 <tr >
-                    <span class = "text-xl inline-flex rounded-xl p-2.5 m-2.5 text-red-600 border-2 border-red-500">کاربری یافت نشد!</span>
-                </tr>
-            `)
-    }
-    
-
-
-    const removeBtn = document.querySelectorAll(".remove-btn")
-    removeBtn.forEach(btn => {
-        btn.addEventListener("click", e => {
-            let userId = e.target.dataset.userId
-            removeUser(userId)
-        })
+  if (users && users.length) {
+    users.forEach((user, index) => {
+      usersList.insertAdjacentHTML("beforeend", `
+        <tr class="isBlock child:text-lg ${user.is_blocked ? "bg-red-200" : ""}">
+          <td class="p-3 text-center">${formatPriceInPersian(index+1)}</td>
+          <td class="p-3 text-center"><span>${user.name}</span></td>
+          <td class="p-3 text-center">${user.email}</td>
+          <td class="p-3 text-center">${formatPriceInPersian(user.phoneNumber)}</td>
+          <td class="p-3 text-center">${user.isAdmin !== true ? "کاربر" : "ادمین"}</td>
+          <td class="p-3 text-center">
+            <button data-user-id="${user.id}" type="button" class="change-role-btn text-white bg-primary hover:opacity-70 rounded-full text-lg px-5 py-2.5">تغییر نقش</button>
+          </td>
+          <td class="p-3 text-center">
+            <button data-user-id="${user.id}" type="button" 
+              class="block-btn text-white ${user.is_blocked ? "bg-gray-500 hover:bg-gray-600" : "bg-red-500 hover:bg-red-600"} rounded-full text-lg px-5 py-2.5">
+              ${user.is_blocked ? "رفع مسدودیت" : "مسدود"}
+            </button>
+          </td>
+          <td class="p-3 text-center">
+            <button data-user-id="${user.id}" type="button" class="remove-btn text-white bg-red-500 hover:bg-red-600 rounded-full text-lg px-5 py-2.5">حذف</button>
+          </td>
+        </tr>
+        
+      `)
     })
+  } else {
+    usersList.insertAdjacentHTML("beforeend", `
+      <tr>
+        <td colspan="8" class="text-center p-3">
+          <span class="text-xl inline-flex rounded-xl p-2.5 text-red-600 border-2 border-red-500">کاربری یافت نشد!</span>
+        </td>
+      </tr>
+      
+    `)
+  }
+}
 
-    const blockBtn = document.querySelectorAll(".block-btn")
-    blockBtn.forEach(btn => {
-        btn.addEventListener("click", e => {
-            let userId = e.target.dataset.userId
-            handleBlockUsers(userId)
-        })
-    })
-
-    const changeRoleBtn = document.querySelectorAll(".change-role-btn")
-    changeRoleBtn.forEach(btn => {
-        btn.addEventListener("click", e => {
-            e.target.classList.add("bg-red-600")
-            let userId = e.target.dataset.userId
-            handleAdminUsers(userId)
-        })
-    })
-};
 
 const removeUser = async (userId) => {
 
@@ -171,7 +153,7 @@ const handleBlockUsers = async (userId) => {
                 throw new Error(`خطا در مسدود کردن کاربر: ${error.message}`);
             }
             let swalResult = await showSwal("کاربر با موفقیت مسدود شد", "success", "باشه");
-         
+
 
         } else {
             const { error } = await supabase
@@ -179,7 +161,7 @@ const handleBlockUsers = async (userId) => {
                 .update({ is_blocked: false })
                 .eq("id", userId)
                 .single();
-                if (error) {
+            if (error) {
                 console.error("خطا در مسدود کردن کاربر:", error.message);
                 throw new Error(`خطا در مسدود کردن کاربر: ${error.message}`);
             }
@@ -190,7 +172,7 @@ const handleBlockUsers = async (userId) => {
 
 
 
-        
+
 
         usersList.textContent = '';
         await getAllUsers();
@@ -225,7 +207,7 @@ const handleAdminUsers = async (userId) => {
                 .update({ isAdmin: false })
                 .eq("id", userId)
                 .single();
-                if (error) {
+            if (error) {
                 console.error("خطا در مسدود کردن کاربر:", error.message);
                 throw new Error(`خطا در مسدود کردن کاربر: ${error.message}`);
             }

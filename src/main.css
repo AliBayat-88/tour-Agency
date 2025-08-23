@@ -55,45 +55,28 @@
 
     .tour-filter {
         @apply relative;
-        /* این برای پوزیشن‌دهی صحیح ::after ضروری است */
-        /* اضافه کردن transition برای نرم شدن تغییرات خود لینک (مثل رنگ) */
         transition: color 0.3s ease-in-out;
 
-        /* تعریف حالت پایه خط زیر متن (::after) */
         &::after {
             content: '';
             position: absolute;
             bottom: 0;
             left: 50%;
-            /* خط از وسط شروع شود */
             transform: translateX(-50%);
-            /* خط را در وسط نگه دارد */
             width: 0;
-            /* در حالت عادی عرض خط صفر باشد (مخفی) */
             height: 2px;
-            /* ارتفاع خط */
             background-color: #4E30FF;
-            /* رنگ خط */
-
-            /* اضافه کردن transition برای نرم شدن حرکت و رشد خط */
             transition: width 0.3s ease-in-out, left 0.3s ease-in-out, transform 0.3s ease-in-out;
         }
     }
 
-    /* کلاس 'active-tour' که با کلیک به المنت اضافه می‌شود */
     .active-tour {
         @apply text-[#4E30FF];
-        /* تغییر رنگ متن لینک در حالت فعال */
 
-        /* **بخش اصلاح شده:** تعریف تغییرات ::after در حالت فعال */
-        /* &::after به معنی شبه‌المنت ::after مربوط به .active-tour است */
         &::after {
             width: 100%;
-            /* در حالت فعال عرض خط 100% شود */
             left: 0;
-            /* اگر برای انیمیشن از چپ به راست استفاده میکنی */
             transform: translateX(0);
-            /* اگر برای انیمیشن از transform استفاده میکنی */
         }
     }
 
@@ -150,5 +133,55 @@
     .active-menu {
         @apply relative before:content-[''] before:absolute before:right-0 before:top-0 before:h-full before:w-1 before:bg-violet-400 rounded-lg
     }
+
+    .heroicon-custom-stroke>path {
+        stroke-width: 3 !important;
+    }
+
+    .input {
+        position: relative;
+    }
+
+    .sk-overlay {
+        position: absolute;
+        inset: 0;
+        border-radius: 0.5rem;
+        /* مطابق rounded موجودت */
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .sk-overlay::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #eee 25%, #f5f5f5 37%, #eee 63%);
+        animation: sk-shimmer 1.3s infinite;
+        background-size: 400% 100%;
+        border: 1px solid #e5e7eb;
+        /* نزدیک به border-gray-300 */
+        border-radius: inherit;
+    }
+
+    @keyframes sk-shimmer {
+        0% {
+            background-position: 100% 0;
+        }
+
+        100% {
+            background-position: 0 0;
+        }
+    }
+
+    .input.loading input {
+        color: transparent;
+        /* متن دیده نشه */
+    }
+
+    .input.loading input::placeholder {
+        color: transparent;
+        /* placeholder دیده نشه */
+    }
+
 
 }

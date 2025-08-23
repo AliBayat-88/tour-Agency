@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode : "class",
-  content: ["index.html","tourDetails.html","login.html","register.html","./panelAdmin/index.html","./panelUser/orders.html","allTours.html","searchGlobal.html","about.html",,"./panelUser/comment.html", "./src/**/*.{html,js}"],
+  content: ["index.html","tourDetails.html","login.html","register.html","./panelAdmin/index.html","./panelUser/orders.html","allTours.html","searchGlobal.html","./panelUser/comment.html", "./src/**/*.{html,js}"],
   theme: {
     extend: {
       prip : {

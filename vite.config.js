@@ -6,8 +6,6 @@ export default defineConfig({
     base : './',
     rollupOptions: {
       input: {
-        // صفحات در پوشه اصلی (Root)
-        about: resolve(__dirname, 'about.html'),
         allTours: resolve(__dirname, 'allTours.html'),
         index: resolve(__dirname, 'index.html'),
         login: resolve(__dirname, 'login.html'),

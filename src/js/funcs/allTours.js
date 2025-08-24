@@ -123,6 +123,7 @@ function startDiscountTimer_AllTours(elementId, endDateISO, tour) {
 
 const showAllTours = async () => {
   const allToursWrapper = document.getElementById("all-tours-wrapper");
+  if (!allToursWrapper) return;
 
 
   allToursWrapper.innerHTML = "";

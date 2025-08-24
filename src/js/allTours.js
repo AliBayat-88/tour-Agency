@@ -13,9 +13,16 @@ window.addEventListener("DOMContentLoaded", async e => {
   const basketelem = document.getElementById("orders");
 
 
-  showAllTours()
-  showAndGetDetailsTour()
-  allTursFilter()
+  if (document.getElementById("all-tours-wrapper")) {
+    await showAllTours();
+  }
+  if (document.getElementById("deatails-wrapper")) {
+    await showAndGetDetailsTour();
+  }
+  if (document.querySelector(".tour-all-filter")) {
+    allTursFilter();
+  }
+  
 
   const reserveButton = document.getElementById('reserve-tour-button');
   if (reserveButton) {
@@ -34,5 +41,4 @@ window.addEventListener("DOMContentLoaded", async e => {
 
   basketelem.textContent = formatPriceInPersian(localStorage.getItem("count"))
 })
-
 

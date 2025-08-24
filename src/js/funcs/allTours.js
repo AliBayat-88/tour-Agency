@@ -516,7 +516,7 @@ const showAndGetDetailsTour = async () => {
               <div class="bg-white shadow-xl rounded-3xl px-3.5 py-2 border border-slate-200">
                 <div class="flex items-center justify-between line-details-price ">
                   <div class="py-1.5 px-4 lg:px-2.5 xl:px-7 flex justify-center items-center bg-[#FF6588] rounded-3xl">
-                    <span id="offer-wrapper" class="text-white text-lg xl:text-2xl">${formatPriceInPersian(Number(tour.offer) === 0 ? "بدون تخفیف" : `${tour.offer}٪`)}</span>
+                    <span id="offer-wrapper" class="text-white text-lg xl:text-2xl">${toPersianDigits(Number(tour.offer) === 0 ? "بدون تخفیف" : `${tour.offer}٪`)}</span>
                   </div>
                   <div class="flex items-center tracking-tighter gap-x-1">
                   ${Number(tour.offer) > 0 ? `

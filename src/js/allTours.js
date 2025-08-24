@@ -1,5 +1,4 @@
-import { showAllTours } from "./funcs/allTours.js";
-import { showAndGetDetailsTour, addOrReserveTour, calculateOverallTotalPrice, allTursFilter, handleBasketClick } from "./funcs/allTours.js";
+import { showAndGetDetailsTour, addOrReserveTour, calculateOverallTotalPrice, allTursFilter, handleBasketClick ,showAllTours} from "./funcs/allTours.js";
 import { formatPriceInPersian, getUrlParams, manageSearchInputes } from "./funcs/public.js";
 
 let resultSearch = null

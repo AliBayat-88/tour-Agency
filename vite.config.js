@@ -13,13 +13,11 @@ export default defineConfig({
         searchGlobal: resolve(__dirname, 'searchGlobal.html'),
         tourDetails: resolve(__dirname, 'tourDetails.html'),
 
-        // صفحات در پوشه panelAdmin
         adminComment: resolve(__dirname, 'panelAdmin/comment.html'),
         adminEdit: resolve(__dirname, 'panelAdmin/editAdmin.html'),
         adminIndex: resolve(__dirname, 'panelAdmin/index.html'),
         adminUsers: resolve(__dirname, 'panelAdmin/users.html'),
 
-        // صفحات در پوشه panelUser
         userComment: resolve(__dirname, 'panelUser/comment.html'),
         userEdit: resolve(__dirname, 'panelUser/editUserInfo.html'),
         userOrders: resolve(__dirname, 'panelUser/orders.html'),
